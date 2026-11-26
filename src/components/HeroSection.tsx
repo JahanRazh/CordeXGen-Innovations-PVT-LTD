@@ -269,11 +269,9 @@ export function HeroSection() {
           </div>
           <div className="eyebrow">WELCOME TO CORDEXGEN INNOVATIONS</div>
           <h1>
-            Building The
+            Building The Future Of
             <br />
-            Future Of <span className="gradient">Digital</span>
-            <br />
-            Innovation.
+            <span className="gradient">Digital Innovation</span>
           </h1>
           <p className="hero-desc">
             We transform ambitious ideas into high-impact digital products. From
@@ -375,9 +373,8 @@ export function HeroSection() {
                     <button
                       key={ch.id}
                       type="button"
-                      className={`chapter-btn${
-                        chapterIdx === ch.id ? " active" : ""
-                      }`}
+                      className={`chapter-btn${chapterIdx === ch.id ? " active" : ""
+                        }`}
                       onClick={() => handleChapterClick(ch.id)}
                     >
                       {ch.buttonLabel}
