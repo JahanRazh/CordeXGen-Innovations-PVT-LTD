@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { SERVICE_OPTIONS } from "@/data/siteData";
+
+interface ContactSectionProps {
+  selectedService: string;
+  onServiceChange: (service: string) => void;
+}
+
+export function ContactSection({
+  selectedService,
+  onServiceChange,
+}: ContactSectionProps) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [formStatus, setFormStatus] = useState("");
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastText, setToastText] = useState(
+    "Inquiry prepared for hello@cordexgen.com"
+  );
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = (msg: string) => {
+    setToastText(msg);
+    setToastVisible(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastVisible(false), 4500);
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Project Inquiry - ${selectedService}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\nService: ${selectedService}\n\nProject details:\n${message.trim()}`
+    );
+
+    setFormStatus(
+      "Inquiry prepared for hello@cordexgen.com — opening your email client..."
+    );
+    showToast("Project inquiry prepared for hello@cordexgen.com");
+    window.location.href = `mailto:hello@cordexgen.com?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <>
+      <section className="section" id="contact">
+        <div className="container">
+          <div className="center reveal">
+            <div className="eyebrow">LET&apos;S CONNECT</div>
+            <h2 className="section-heading">
+              Let&apos;s Build Something{" "}
+              <span className="gradient">Amazing.</span>
+            </h2>
+            <p className="section-desc">
+              Have a project in mind? Share your goals and timeline with us.
+            </p>
+          </div>
+          <div className="contact-grid reveal">
+            <div>
+              <h3 style={{ fontSize: "25px" }}>
+                Let&apos;s talk about your next project.
+              </h3>
+              <p className="section-desc" style={{ marginTop: "15px" }}>
+                Whether you are launching an MVP, modernizing an internal tool,
+                or integrating AI, we can help scope the right next step.
+              </p>
+              <div className="contact-details">
+                <div className="contact-detail">
+                  <small>EMAIL</small>
+                  <p>hello@cordexgen.com</p>
+                </div>
+                <div className="contact-detail">
+                  <small>COMPANY</small>
+                  <p>CordeXGen Innovations (PVT) LTD</p>
+                </div>
+                <div className="contact-detail">
+                  <small>AVAILABILITY</small>
+                  <p>Project inquiries welcome</p>
+                </div>
+              </div>
+            </div>
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="name">Your Name *</label>
+                  <input
+                    id="name"
+                    required
+                    placeholder="Full name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="email">Email Address *</label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="service">Interested Service</label>
+                  <select
+                    id="service"
+                    value={selectedService}
+                    onChange={(e) => onServiceChange(e.target.value)}
+                  >
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field full">
+                  <label htmlFor="message">Project Details *</label>
+                  <textarea
+                    id="message"
+                    required
+                    placeholder="Tell us about your goals, features, and target timeline..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                </div>
+              </div>
+              <button className="btn" type="submit">
+                Send Project Inquiry ↗
+              </button>
+              <p id="formMessage" role="status">
+                {formStatus}
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div
+        className={`toast${toastVisible ? " show" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        <span className="toast-dot" />
+        <span>{toastText}</span>
+      </div>
+    </>
+  );
+}

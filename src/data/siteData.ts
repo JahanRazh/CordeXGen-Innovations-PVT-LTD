@@ -1,0 +1,355 @@
+export type ProjectCategory = "all" | "web" | "mobile" | "software" | "ai";
+
+export interface ShowreelChapter {
+  id: number;
+  buttonLabel: string;
+  title: string;
+  headline: string;
+  sub: string;
+  accent: string;
+}
+
+export interface ServiceItem {
+  icon: string;
+  title: string;
+  description: string;
+  selectService: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  category: Exclude<ProjectCategory, "all">;
+  title: string;
+  shortDesc: string;
+  pill: string;
+  metric: string;
+  tag: string;
+  service: string;
+  img: string;
+  imgAlt: string;
+  quote: string;
+  client: string;
+  stack: string[];
+  summary: string;
+}
+
+export interface KpiItem {
+  value: string;
+  label: string;
+}
+
+export interface ImpressionItem {
+  initials: string;
+  company: string;
+  sector: string;
+  quote: string;
+  author: string;
+  metric: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "impressions", label: "Impressions" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+export const TRUST_ITEMS = [
+  "WEB DEVELOPMENT",
+  "MOBILE APPLICATIONS",
+  "SOFTWARE ENGINEERING",
+  "AI & DIGITAL SOLUTIONS",
+] as const;
+
+export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
+  {
+    id: 0,
+    buttonLabel: "01 Web",
+    title: "01 / Web Architecture",
+    headline: "SUB-SECOND WEB PLATFORMS",
+    sub: "Next.js · Edge Delivery · +142% Conversion",
+    accent: "#00E5FF",
+  },
+  {
+    id: 1,
+    buttonLabel: "02 Mobile",
+    title: "02 / Mobile Craft",
+    headline: "CROSS-PLATFORM MOBILE APPS",
+    sub: "Flutter · iOS & Android · 4.9★ UX",
+    accent: "#6657FF",
+  },
+  {
+    id: 2,
+    buttonLabel: "03 Systems",
+    title: "03 / Enterprise Systems",
+    headline: "CUSTOM BUSINESS SOFTWARE",
+    sub: "Microservices · Live Telemetry · 99.98% SLA",
+    accent: "#00E5A0",
+  },
+  {
+    id: 3,
+    buttonLabel: "04 AI / ML",
+    title: "04 / Applied AI & ML",
+    headline: "INTELLIGENT AUTOMATION",
+    sub: "Neural Pipelines · 65% Faster Workflows",
+    accent: "#8C79FF",
+  },
+];
+
+export const ABOUT_FEATURES = [
+  "Modern, maintainable, and scalable cloud architecture",
+  "Responsive interfaces crafted around real user journeys",
+  "Practical AI and automation where they add clear ROI",
+  "Transparent engineering from prototype to production",
+] as const;
+
+export const SERVICES: ServiceItem[] = [
+  {
+    icon: "🌐",
+    title: "Web Development",
+    description:
+      "High-performance websites, e-commerce storefronts, admin portals, and modern SaaS apps.",
+    selectService: "Web Development",
+  },
+  {
+    icon: "📱",
+    title: "Mobile Development",
+    description:
+      "Smooth Android and iOS applications with clean UI, offline support, and reliable APIs.",
+    selectService: "Mobile App Development",
+  },
+  {
+    icon: "⚙️",
+    title: "Software Solutions",
+    description:
+      "Custom business platforms, workflow automation, microservices, and internal tooling.",
+    selectService: "Software Development",
+  },
+  {
+    icon: "🤖",
+    title: "AI & IT Solutions",
+    description:
+      "AI-assisted workflows, data pipelines, intelligent assistants, and cloud integrations.",
+    selectService: "AI & IT Solutions",
+  },
+];
+
+export const PORTFOLIO_FILTERS: { id: ProjectCategory; label: string }[] = [
+  { id: "all", label: "All Projects" },
+  { id: "web", label: "Web" },
+  { id: "mobile", label: "Mobile" },
+  { id: "software", label: "Software" },
+  { id: "ai", label: "AI / ML" },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "business-web-platform",
+    category: "web",
+    title: "Business Web Platform",
+    shortDesc:
+      "Modern corporate website experience engineered for speed and conversion.",
+    pill: "WEB PLATFORM",
+    metric: "+142% Conversion",
+    tag: "WEB DEVELOPMENT",
+    service: "Web Development",
+    img: "/images/project-web-platform.jpg",
+    imgAlt: "Business Web Platform UI mockup",
+    quote:
+      "CordeXGen Innovations rebuilt our entire digital presence into a fast, conversion-ready web platform.",
+    client: "Elena Vance · VP Digital, Northstar Corp",
+    stack: ["Next.js", "TypeScript", "Edge CDN", "+142% Lead Lift"],
+    summary:
+      "Responsive multi-section corporate platform engineered for sub-second load times, clear conversion funnels, and structured content management.",
+  },
+  {
+    id: "mobile-app-experience",
+    category: "mobile",
+    title: "Mobile App Experience",
+    shortDesc:
+      "Cross-platform iOS & Android application with real-time telemetry.",
+    pill: "MOBILE APP",
+    metric: "4.9★ Rating",
+    tag: "MOBILE DEVELOPMENT",
+    service: "Mobile App Development",
+    img: "/images/project-mobile-app.jpg",
+    imgAlt: "Mobile App Experience UI mockup",
+    quote:
+      "The mobile experience feels effortless—our daily active users doubled within sixty days of launch.",
+    client: "Marcus Chen · Product Lead, PulsePay",
+    stack: ["Flutter", "Firebase", "REST APIs", "4.9★ App Rating"],
+    summary:
+      "Cross-platform mobile experience focused on crisp navigation, real-time notifications, biometric security, and resilient offline state handling.",
+  },
+  {
+    id: "business-management-system",
+    category: "software",
+    title: "Business Management System",
+    shortDesc:
+      "Custom workflow, inventory, and role-based operations platform.",
+    pill: "ENTERPRISE",
+    metric: "3.2x Faster Ops",
+    tag: "SOFTWARE ENGINEERING",
+    service: "Software Development",
+    img: "/images/project-enterprise-system.jpg",
+    imgAlt: "Business Management System dashboard",
+    quote:
+      "We replaced four disconnected spreadsheets with one unified operations hub.",
+    client: "David K. · COO, Vanguard Logistics",
+    stack: ["React.js", "Node.js", "PostgreSQL", "3.2x Faster Ops"],
+    summary:
+      "Role-based operational platform streamlining orders, inventory, team approvals, and audit trails with reliable backend services.",
+  },
+  {
+    id: "ai-intelligence-platform",
+    category: "ai",
+    title: "AI Intelligence Platform",
+    shortDesc: "Applied machine learning workflow for intelligent automation.",
+    pill: "AI / ML",
+    metric: "65% Time Saved",
+    tag: "AI / MACHINE LEARNING",
+    service: "AI & IT Solutions",
+    img: "/images/project-ai-platform.jpg",
+    imgAlt: "AI Intelligence Platform neural visualization",
+    quote:
+      "Automated document triage cut our manual review queue by more than 65%.",
+    client: "Priya Nair · Head of Data, MetricFlow",
+    stack: ["Python", "AI Pipelines", "FastAPI", "65% Time Saved"],
+    summary:
+      "Decision-support and automation workflow combining structured business data, model inference APIs, and human-in-the-loop review.",
+  },
+  {
+    id: "ecommerce-experience",
+    category: "web",
+    title: "E-Commerce Experience",
+    shortDesc:
+      "High-converting digital storefront with instant catalog filtering.",
+    pill: "COMMERCE",
+    metric: "-38% Drop-off",
+    tag: "WEB DEVELOPMENT",
+    service: "Web Development",
+    img: "/images/project-ecommerce.jpg",
+    imgAlt: "E-Commerce digital storefront UI",
+    quote:
+      "Checkout abandonment dropped immediately thanks to the streamlined mobile-first storefront.",
+    client: "Sonia Patel · Founder, NexaRetail",
+    stack: ["Next.js", "Stripe", "MongoDB", "-38% Drop-off"],
+    summary:
+      "Conversion-focused digital storefront with instant catalog filtering, streamlined checkout flow, and mobile-first merchandising.",
+  },
+  {
+    id: "analytics-dashboard",
+    category: "software",
+    title: "Analytics Dashboard",
+    shortDesc: "Executive reporting and live telemetry visualization suite.",
+    pill: "ANALYTICS",
+    metric: "Live Telemetry",
+    tag: "SOFTWARE SOLUTIONS",
+    service: "Software Development",
+    img: "/images/about-studio.jpg",
+    imgAlt: "Analytics Dashboard workspace",
+    quote:
+      "Leadership now has real-time visibility into every KPI without waiting for Friday exports.",
+    client: "Liam Brooks · Director, Apex Cloud",
+    stack: ["React.js", "Python", "MySQL", "Real-Time KPIs"],
+    summary:
+      "Executive reporting workspace turning raw operational metrics into actionable KPIs, trend comparisons, and exportable views.",
+  },
+];
+
+export const KPI_STATS: KpiItem[] = [
+  { value: "40+", label: "Digital Products Shipped" },
+  { value: "99.98%", label: "Production Uptime SLA" },
+  { value: "4.9 / 5", label: "Client Impression Score" },
+  { value: "3.2x", label: "Avg. Workflow Speedup" },
+];
+
+export const CLIENT_IMPRESSIONS: ImpressionItem[] = [
+  {
+    initials: "VL",
+    company: "Vanguard Logistics",
+    sector: "Enterprise Operations",
+    quote:
+      "CordeXGen Innovations engineered our custom dispatch and inventory portal ahead of schedule. Their code quality and architectural clarity set a new bar for our internal teams.",
+    author: "David K., COO",
+    metric: "3.2x Faster Ops",
+  },
+  {
+    initials: "PP",
+    company: "PulsePay FinTech",
+    sector: "Mobile Platform",
+    quote:
+      "From interactive prototypes to App Store release, every screen felt cohesive and fast. Customer onboarding completion jumped significantly in week one.",
+    author: "Marcus Chen, Product Lead",
+    metric: "+68% Onboarding",
+  },
+  {
+    initials: "NR",
+    company: "NexaRetail Group",
+    sector: "E-Commerce & AI",
+    quote:
+      "Their team combined a high-converting storefront with smart catalog recommendations. Support tickets dropped while average order value climbed.",
+    author: "Sonia Patel, Founder",
+    metric: "+142% Conversion",
+  },
+];
+
+export const TECH_STACK = [
+  "HTML5",
+  "CSS3",
+  "JavaScript",
+  "React.js",
+  "Next.js",
+  "Node.js",
+  "Python",
+  "Flutter",
+  "React Native",
+  "Firebase",
+  "MySQL",
+  "MongoDB",
+  "AI / ML",
+  "REST APIs",
+] as const;
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Discover",
+    description:
+      "Clarify business objectives, target users, scope, and success metrics.",
+  },
+  {
+    number: "02",
+    title: "Design",
+    description:
+      "Map user journeys, interface architecture, and technical milestones.",
+  },
+  {
+    number: "03",
+    title: "Develop",
+    description:
+      "Build iteratively with clean code, API integrations, and thorough QA.",
+  },
+  {
+    number: "04",
+    title: "Deliver",
+    description:
+      "Launch smoothly, monitor performance, and iterate as you grow.",
+  },
+];
+
+export const SERVICE_OPTIONS = [
+  "Web Development",
+  "Mobile App Development",
+  "Software Development",
+  "AI & IT Solutions",
+  "Other",
+] as const;
