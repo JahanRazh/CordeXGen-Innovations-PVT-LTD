@@ -273,15 +273,15 @@ export function HeroSection({
     <section className="hero" id="home">
       <div className="container hero-grid">
         <div>
-          <div className="status">
+          <div className="status status-cyber">
             <span className="dot" /> {hero.statusBadge}
           </div>
-          <div className="eyebrow">{hero.eyebrow}</div>
+          <div className="eyebrow eyebrow-cyber">{hero.eyebrow}</div>
           <h1>
             {hero.headingLine1}
             <br />
-            <span className="gradient">{hero.headingHighlight}</span>{" "}
-            {hero.headingLine2}
+            <span className="gradient-cyber">{hero.headingHighlight}</span>{" "}
+            <span className="hero-line-accent">{hero.headingLine2}</span>
           </h1>
           <p className="hero-desc">{hero.description}</p>
           <div className="hero-actions">
