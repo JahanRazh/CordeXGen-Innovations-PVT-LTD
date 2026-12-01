@@ -2078,3 +2078,39 @@ html[data-theme="light"] .nav-dropdown-menu {
     grid-template-columns: 1fr;
   }
 }
+
+/* HERO SHOWREEL ILLUSTRATIONS */
+.reel-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity .55s ease, transform 4s ease-out;
+  z-index: 0;
+}
+
+.reel-bg-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 20, .18) 0%,
+    rgba(6, 9, 20, .42) 48%,
+    rgba(6, 9, 20, .9) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+#showreelCanvas {
+  position: relative;
+  z-index: 2;
+}
