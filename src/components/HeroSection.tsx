@@ -325,7 +325,9 @@ export function HeroSection({
           </div>
 
           <div
-            className="hero-card-shell"
+            className={`hero-card-shell${
+              mode === "3d" ? " hero-card-shell--transparent" : ""
+            }`}
             ref={shellRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -402,13 +404,17 @@ export function HeroSection({
                 <div className="ring ring-inner" />
                 <div className="ring ring-gyro" />
                 <div className="core">
-                  <div className="core-sheen" />
                   {emblem.image ? (
-                    <img
-                      src={emblem.image}
-                      alt={emblem.centerCode || "CordeXGen 3D Core Emblem"}
-                      className="core-image"
-                    />
+                    <>
+                      <img
+                        src={emblem.image}
+                        alt={emblem.centerCode || "CordeXGen 3D Core Emblem"}
+                        className="core-image"
+                      />
+                      {emblem.centerSubtitle && (
+                        <small>{emblem.centerSubtitle}</small>
+                      )}
+                    </>
                   ) : (
                     <>
                       <strong>{emblem.centerCode}</strong>

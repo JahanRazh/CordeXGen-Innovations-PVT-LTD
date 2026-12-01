@@ -3192,3 +3192,128 @@ html[data-theme="light"] .nav-full-logo,
 html[data-theme="light"] .footer-full-logo {
   filter: none;
 }
+
+/* TRANSPARENT FLOATING 3D CORE EMBLEM (NO BOXES, LARGER CIRCLES) */
+.hero-card-shell--transparent {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.hero-card-shell--transparent .pointer-glow {
+  display: none;
+}
+
+.hero-card-shell--transparent .emblem-view {
+  min-height: 500px;
+  padding: 12px;
+}
+
+.hero-card-shell--transparent .stage-3d {
+  width: 450px;
+  height: 450px;
+}
+
+.hero-card-shell--transparent .emblem-aura {
+  width: 390px;
+  height: 390px;
+}
+
+.hero-card-shell--transparent .ring-outer {
+  width: 450px;
+  height: 450px;
+}
+
+.hero-card-shell--transparent .ring-inner,
+.hero-card-shell--transparent .stage-3d--prism .ring-inner {
+  width: 398px;
+  height: 398px;
+}
+
+.hero-card-shell--transparent .stage-3d--prism .ring-gyro {
+  width: 346px;
+  height: 346px;
+}
+
+.hero-card-shell--transparent .core,
+.hero-card-shell--transparent .stage-3d--prism .core,
+.hero-card-shell--transparent .stage-3d--hex .core {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: none;
+  gap: 8px;
+}
+
+.hero-card-shell--transparent .core-image {
+  width: 290px;
+  height: 225px;
+  padding: 0;
+  background: transparent !important;
+  object-fit: contain;
+  filter:
+    brightness(1.22)
+    contrast(1.08)
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, .95))
+    drop-shadow(0 0 12px rgba(0, 229, 255, .4));
+}
+
+html[data-theme="light"] .hero-card-shell--transparent .core-image {
+  filter: drop-shadow(0 8px 20px rgba(0, 136, 204, .22));
+}
+
+html[data-theme="light"] .hero-card-shell--transparent .core small {
+  color: #334155;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .hero-card-shell--transparent .float-tag {
+  background: rgba(255, 255, 255, .95);
+  color: #0B1224;
+  border-color: rgba(15, 23, 42, .14);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .12);
+}
+
+@media (max-width: 480px) {
+  .hero-card-shell--transparent .emblem-view {
+    min-height: 340px;
+    padding: 10px;
+  }
+
+  .hero-card-shell--transparent .stage-3d {
+    width: min(330px, 88vw);
+    height: min(330px, 88vw);
+  }
+
+  .hero-card-shell--transparent .ring-outer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-card-shell--transparent .ring-inner,
+  .hero-card-shell--transparent .stage-3d--prism .ring-inner {
+    width: 86%;
+    height: 86%;
+  }
+
+  .hero-card-shell--transparent .stage-3d--prism .ring-gyro {
+    width: 74%;
+    height: 74%;
+  }
+
+  .hero-card-shell--transparent .core,
+  .hero-card-shell--transparent .stage-3d--prism .core,
+  .hero-card-shell--transparent .stage-3d--hex .core {
+    width: 64%;
+    height: 64%;
+  }
+
+  .hero-card-shell--transparent .core-image {
+    width: 200px;
+    height: 150px;
+  }
+}
