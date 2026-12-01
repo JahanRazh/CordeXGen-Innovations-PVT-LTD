@@ -10,9 +10,13 @@ import {
 
 interface PortfolioSectionProps {
   onSelectService: (service: string) => void;
+  projects?: ProjectItem[];
 }
 
-export function PortfolioSection({ onSelectService }: PortfolioSectionProps) {
+export function PortfolioSection({
+  onSelectService,
+  projects = PROJECTS,
+}: PortfolioSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
@@ -30,8 +34,8 @@ export function PortfolioSection({ onSelectService }: PortfolioSectionProps) {
 
   const filteredProjects =
     activeFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
 
   const handleInquire = () => {
     if (!selectedProject) return;

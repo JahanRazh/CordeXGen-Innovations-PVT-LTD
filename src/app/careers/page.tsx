@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { CAREER_PERKS, OPEN_ROLES } from "@/data/siteData";
+import { getSiteConfig } from "@/lib/siteConfigServer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Careers | CordeXGen Innovations (PVT) LTD",
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
     "Join CordeXGen Innovations (PVT) LTD. Explore open engineering, AI, mobile, and product design roles.",
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const config = await getSiteConfig();
+
   return (
     <>
       <Navbar />
@@ -27,8 +31,11 @@ export default function CareersPage() {
               developers ship real products with clean architecture and high
               autonomy.
             </p>
-            <div className="tech-grid" style={{ justifyContent: "flex-start", marginTop: "28px" }}>
-              {CAREER_PERKS.map((perk) => (
+            <div
+              className="tech-grid"
+              style={{ justifyContent: "flex-start", marginTop: "28px" }}
+            >
+              {config.careers.perks.map((perk) => (
                 <span key={perk} className="tech-item">
                   ✦ {perk}
                 </span>
@@ -47,8 +54,8 @@ export default function CareersPage() {
             </div>
 
             <div className="roles-list">
-              {OPEN_ROLES.map((role) => (
-                <article key={role.title} className="role-card">
+              {config.careers.openRoles.map((role, idx) => (
+                <article key={`${role.title}-${idx}`} className="role-card">
                   <div>
                     <div className="role-meta">
                       <span className="impression-metric">{role.department}</span>
@@ -67,7 +74,7 @@ export default function CareersPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer brand={config.brand} />
     </>
   );
 }

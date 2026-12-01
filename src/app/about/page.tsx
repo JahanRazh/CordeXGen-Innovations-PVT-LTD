@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { ABOUT_FEATURES, COMPANY_VALUES, KPI_STATS } from "@/data/siteData";
+import { getSiteConfig } from "@/lib/siteConfigServer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us | CordeXGen Innovations (PVT) LTD",
@@ -10,20 +12,22 @@ export const metadata: Metadata = {
     "Learn about CordeXGen Innovations (PVT) LTD—our mission, engineering values, and how we partner with teams worldwide.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const config = await getSiteConfig();
+
   return (
     <>
       <Navbar />
       <main className="subpage-main">
         <section className="subpage-hero">
           <div className="container">
-            <div className="eyebrow">ABOUT CORDEXGEN</div>
+            <div className="eyebrow">{config.about.eyebrow}</div>
             <h1 className="subpage-title">
               Engineering Digital Products{" "}
               <span className="gradient">Built To Scale.</span>
             </h1>
             <p className="section-desc subpage-lead">
-              CordeXGen Innovations (PVT) LTD is a digital technology agency
+              {config.brand.companyName} is a digital technology agency
               partnering with founders, product leaders, and enterprises to ship
               high-impact web, mobile, software, and applied AI systems.
             </p>
@@ -34,31 +38,26 @@ export default function AboutPage() {
           <div className="container about-grid">
             <div className="about-media">
               <img
-                src="/images/about-studio.jpg"
-                alt="CordeXGen Innovations digital engineering workspace"
+                src={config.about.studioImage}
+                alt={`${config.brand.companyName} digital engineering workspace`}
               />
               <div className="about-media-badge">
                 <div>
-                  <strong>CordeXGen Innovations Studio</strong>
-                  <span>Beyond Technology · Built for Scale</span>
+                  <strong>{config.about.studioTitle}</strong>
+                  <span>{config.about.studioSubtitle}</span>
                 </div>
-                <span>99.98% SLA</span>
+                <span>{config.about.studioSla}</span>
               </div>
             </div>
             <div>
               <div className="eyebrow">WHO WE ARE</div>
               <h2 className="section-heading">
-                Connecting Ideas.{" "}
-                <span className="gradient">Creating Digital Futures.</span>
+                {config.about.heading}{" "}
+                <span className="gradient">{config.about.headingHighlight}</span>
               </h2>
-              <p className="section-desc">
-                We combine product strategy, crisp interface design, and
-                production-grade software engineering under one roof. Instead of
-                handing off brittle prototypes, we build maintainable systems
-                ready for real users and long-term growth.
-              </p>
+              <p className="section-desc">{config.about.description}</p>
               <div className="feature-list">
-                {ABOUT_FEATURES.map((feat) => (
+                {config.about.features.map((feat) => (
                   <div key={feat} className="feature">
                     <span className="check">✦</span> {feat}
                   </div>
@@ -77,7 +76,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <div className="process-grid">
-              {COMPANY_VALUES.map((val) => (
+              {config.companyValues.map((val) => (
                 <div key={val.number} className="step">
                   <div className="step-number">{val.number}</div>
                   <h3>{val.title}</h3>
@@ -87,7 +86,7 @@ export default function AboutPage() {
             </div>
 
             <div className="kpi-strip" style={{ marginTop: "56px", marginBottom: 0 }}>
-              {KPI_STATS.map((kpi) => (
+              {config.kpis.map((kpi) => (
                 <div key={kpi.label} className="kpi-box">
                   <strong>{kpi.value}</strong>
                   <span>{kpi.label}</span>
@@ -118,7 +117,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer brand={config.brand} />
     </>
   );
 }

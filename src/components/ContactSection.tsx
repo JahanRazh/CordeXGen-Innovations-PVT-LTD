@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SERVICE_OPTIONS } from "@/data/siteData";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 
 interface ContactSectionProps {
   selectedService: string;
   onServiceChange: (service: string) => void;
+  brand?: SiteConfig["brand"];
 }
 
 export function ContactSection({
   selectedService,
   onServiceChange,
+  brand = DEFAULT_SITE_CONFIG.brand,
 }: ContactSectionProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -107,15 +110,15 @@ export function ContactSection({
               <div className="contact-details">
                 <div className="contact-detail">
                   <small>EMAIL</small>
-                  <p>hello@cordexgen.com</p>
+                  <p>{brand.contactEmail}</p>
                 </div>
                 <div className="contact-detail">
                   <small>COMPANY</small>
-                  <p>CordeXGen Innovations (PVT) LTD</p>
+                  <p>{brand.companyName}</p>
                 </div>
                 <div className="contact-detail">
                   <small>AVAILABILITY</small>
-                  <p>Project inquiries welcome</p>
+                  <p>{brand.availability}</p>
                 </div>
               </div>
             </div>

@@ -1,15 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ABOUT_FEATURES,
-  CLIENT_IMPRESSIONS,
-  KPI_STATS,
-  PROCESS_STEPS,
-  SERVICES,
-  TECH_STACK,
-  TRUST_ITEMS,
-} from "@/data/siteData";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 import { BackToTop } from "./BackToTop";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
@@ -18,7 +10,11 @@ import { Navbar } from "./Navbar";
 import { PortfolioSection } from "./PortfolioSection";
 import { ScrollReveal } from "./ScrollReveal";
 
-export function LandingPage() {
+interface LandingPageProps {
+  config?: SiteConfig;
+}
+
+export function LandingPage({ config = DEFAULT_SITE_CONFIG }: LandingPageProps) {
   const [selectedService, setSelectedService] = useState("Web Development");
 
   return (
@@ -27,12 +23,12 @@ export function LandingPage() {
       <Navbar />
 
       <main>
-        <HeroSection />
+        <HeroSection hero={config.hero} />
 
         {/* TRUST BAR */}
         <div className="trust">
           <div className="container trust-inner">
-            {TRUST_ITEMS.map((item) => (
+            {config.trustItems.map((item) => (
               <span key={item}>{item}</span>
             ))}
           </div>
@@ -43,31 +39,26 @@ export function LandingPage() {
           <div className="container about-grid reveal">
             <div className="about-media">
               <img
-                src="/images/about-studio.jpg"
-                alt="CordeXGen Innovations digital engineering workspace"
+                src={config.about.studioImage}
+                alt={`${config.brand.companyName} digital engineering workspace`}
               />
               <div className="about-media-badge">
                 <div>
-                  <strong>CordeXGen Innovations Studio</strong>
-                  <span>Beyond Technology · Built for Scale</span>
+                  <strong>{config.about.studioTitle}</strong>
+                  <span>{config.about.studioSubtitle}</span>
                 </div>
-                <span>99.98% SLA</span>
+                <span>{config.about.studioSla}</span>
               </div>
             </div>
             <div>
-              <div className="eyebrow">ABOUT CORDEXGEN</div>
+              <div className="eyebrow">{config.about.eyebrow}</div>
               <h2 className="section-heading">
-                Technology That{" "}
-                <span className="gradient">Moves You Forward.</span>
+                {config.about.heading}{" "}
+                <span className="gradient">{config.about.headingHighlight}</span>
               </h2>
-              <p className="section-desc">
-                CordeXGen Innovations (PVT) LTD partners with founders, product
-                leaders, and enterprises to ship fast web applications,
-                cross-platform mobile apps, bespoke software, and intelligent
-                digital workflows tailored to measurable business goals.
-              </p>
+              <p className="section-desc">{config.about.description}</p>
               <div className="feature-list">
-                {ABOUT_FEATURES.map((feat) => (
+                {config.about.features.map((feat) => (
                   <div key={feat} className="feature">
                     <span className="check">✦</span> {feat}
                   </div>
@@ -92,7 +83,7 @@ export function LandingPage() {
               </p>
             </div>
             <div className="grid-4">
-              {SERVICES.map((svc) => (
+              {config.services.map((svc) => (
                 <article key={svc.title} className="service reveal">
                   <div className="service-icon">{svc.icon}</div>
                   <h3>{svc.title}</h3>
@@ -111,7 +102,10 @@ export function LandingPage() {
         </section>
 
         {/* PORTFOLIO */}
-        <PortfolioSection onSelectService={setSelectedService} />
+        <PortfolioSection
+          onSelectService={setSelectedService}
+          projects={config.projects}
+        />
 
         {/* CLIENT IMPRESSIONS & COMPANY PROOF */}
         <section className="section impressions" id="impressions">
@@ -124,12 +118,12 @@ export function LandingPage() {
               </h2>
               <p className="section-desc">
                 Measurable outcomes and direct feedback from companies
-                partnering with CordeXGen Innovations.
+                partnering with {config.brand.companyName}.
               </p>
             </div>
 
             <div className="kpi-strip reveal">
-              {KPI_STATS.map((kpi) => (
+              {config.kpis.map((kpi) => (
                 <div key={kpi.label} className="kpi-box">
                   <strong>{kpi.value}</strong>
                   <span>{kpi.label}</span>
@@ -138,7 +132,7 @@ export function LandingPage() {
             </div>
 
             <div className="impression-grid reveal">
-              {CLIENT_IMPRESSIONS.map((item) => (
+              {config.impressions.map((item) => (
                 <article key={item.company} className="impression-card">
                   <div className="impression-top">
                     <div className="client-brand">
@@ -175,7 +169,7 @@ export function LandingPage() {
               requirements.
             </p>
             <div className="tech-grid">
-              {TECH_STACK.map((tech) => (
+              {config.techStack.map((tech) => (
                 <span key={tech} className="tech-item">
                   {tech}
                 </span>
@@ -194,7 +188,7 @@ export function LandingPage() {
               </h2>
             </div>
             <div className="process-grid">
-              {PROCESS_STEPS.map((step) => (
+              {config.processSteps.map((step) => (
                 <div key={step.number} className="step reveal">
                   <div className="step-number">{step.number}</div>
                   <h3>{step.title}</h3>
@@ -209,10 +203,11 @@ export function LandingPage() {
         <ContactSection
           selectedService={selectedService}
           onServiceChange={setSelectedService}
+          brand={config.brand}
         />
       </main>
 
-      <Footer />
+      <Footer brand={config.brand} />
 
       <BackToTop />
     </>

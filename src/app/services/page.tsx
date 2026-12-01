@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { PROCESS_STEPS, SERVICE_DETAILS } from "@/data/siteData";
+import { getSiteConfig } from "@/lib/siteConfigServer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Services | CordeXGen Innovations (PVT) LTD",
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
     "Explore CordeXGen Innovations services: Web Development, Mobile Applications, Custom Software Solutions, and Applied AI.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const config = await getSiteConfig();
+
   return (
     <>
       <Navbar />
@@ -32,7 +36,7 @@ export default function ServicesPage() {
         <section className="section">
           <div className="container">
             <div className="subpage-cards-2">
-              {SERVICE_DETAILS.map((service) => (
+              {config.serviceDetails.map((service) => (
                 <article key={service.title} className="service subpage-card">
                   <div className="service-icon">{service.icon}</div>
                   <h3>{service.title}</h3>
@@ -63,7 +67,7 @@ export default function ServicesPage() {
               </h2>
             </div>
             <div className="process-grid">
-              {PROCESS_STEPS.map((step) => (
+              {config.processSteps.map((step) => (
                 <div key={step.number} className="step">
                   <div className="step-number">{step.number}</div>
                   <h3>{step.title}</h3>
@@ -74,7 +78,7 @@ export default function ServicesPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer brand={config.brand} />
     </>
   );
 }

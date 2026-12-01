@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SHOWREEL_CHAPTERS } from "@/data/siteData";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 
 const TOTAL_DURATION = 16; // 16s loop (4s per chapter)
 
-export function HeroSection() {
+interface HeroSectionProps {
+  hero?: SiteConfig["hero"];
+}
+
+export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProps) {
   const [mode, setMode] = useState<"reel" | "3d">("reel");
   const [playing, setPlaying] = useState(true);
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -265,29 +270,26 @@ export function HeroSection() {
       <div className="container hero-grid">
         <div>
           <div className="status">
-            <span className="dot" /> DIGITAL INNOVATION &amp; ENGINEERING STUDIO
+            <span className="dot" /> {hero.statusBadge}
           </div>
-          <div className="eyebrow">WELCOME TO CORDEXGEN INNOVATIONS</div>
+          <div className="eyebrow">{hero.eyebrow}</div>
           <h1>
-            Building The Future Of
+            {hero.headingLine1}
             <br />
-            <span className="gradient">Digital Innovation</span>
+            <span className="gradient">{hero.headingHighlight}</span>{" "}
+            {hero.headingLine2}
           </h1>
-          <p className="hero-desc">
-            We transform ambitious ideas into high-impact digital products. From
-            responsive web and mobile platforms to custom enterprise software
-            and applied AI, we engineer systems built to scale.
-          </p>
+          <p className="hero-desc">{hero.description}</p>
           <div className="hero-actions">
             <a href="#portfolio" className="btn">
-              Explore Portfolio ↗
+              {hero.primaryCta}
             </a>
             <button
               type="button"
               className="outline-btn"
               onClick={handleJumpToReel}
             >
-              ▶ Watch Agency Reel
+              {hero.secondaryCta}
             </button>
           </div>
         </div>

@@ -1,6 +1,11 @@
 import Link from "next/link";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 
-export function Footer() {
+interface FooterProps {
+  brand?: SiteConfig["brand"];
+}
+
+export function Footer({ brand = DEFAULT_SITE_CONFIG.brand }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -9,9 +14,10 @@ export function Footer() {
         <div className="footer-top">
           <div>
             <Link href="/#home" className="logo">
-              Corde<span>XGen.</span>
+              {brand.logoPrimary}
+              <span>{brand.logoAccent}</span>
             </Link>
-            <p>Connecting Ideas. Creating Digital Futures.</p>
+            <p>{brand.tagline}</p>
           </div>
           <div className="footer-links">
             <Link href="/about">About</Link>
@@ -21,10 +27,11 @@ export function Footer() {
             <Link href="/#contact">Contact</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
+            <Link href="/admin">Admin</Link>
           </div>
         </div>
         <div className="footer-bottom">
-          © {currentYear} CordeXGen Innovations (PVT) LTD. All Rights Reserved.
+          © {currentYear} {brand.companyName}. All Rights Reserved.
         </div>
       </div>
     </footer>

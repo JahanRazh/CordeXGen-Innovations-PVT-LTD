@@ -1,0 +1,117 @@
+import {
+  ABOUT_FEATURES,
+  CAREER_PERKS,
+  CLIENT_IMPRESSIONS,
+  COMPANY_VALUES,
+  KPI_STATS,
+  OPEN_ROLES,
+  PROCESS_STEPS,
+  PROJECTS,
+  SERVICE_DETAILS,
+  SERVICES,
+  TECH_STACK,
+  TRUST_ITEMS,
+  type CompanyValue,
+  type ImpressionItem,
+  type KpiItem,
+  type OpenRole,
+  type ProcessStep,
+  type ProjectItem,
+  type ServiceDetail,
+  type ServiceItem,
+} from "@/data/siteData";
+
+export interface SiteConfig {
+  brand: {
+    logoPrimary: string;
+    logoAccent: string;
+    tagline: string;
+    companyName: string;
+    contactEmail: string;
+    availability: string;
+  };
+  hero: {
+    statusBadge: string;
+    eyebrow: string;
+    headingLine1: string;
+    headingHighlight: string;
+    headingLine2: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  trustItems: string[];
+  about: {
+    eyebrow: string;
+    heading: string;
+    headingHighlight: string;
+    description: string;
+    studioImage: string;
+    studioTitle: string;
+    studioSubtitle: string;
+    studioSla: string;
+    features: string[];
+  };
+  companyValues: CompanyValue[];
+  services: ServiceItem[];
+  serviceDetails: ServiceDetail[];
+  projects: ProjectItem[];
+  kpis: KpiItem[];
+  impressions: ImpressionItem[];
+  techStack: string[];
+  processSteps: ProcessStep[];
+  careers: {
+    perks: string[];
+    openRoles: OpenRole[];
+  };
+}
+
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
+  brand: {
+    logoPrimary: "Corde",
+    logoAccent: "XGen.",
+    tagline: "Connecting Ideas. Creating Digital Futures.",
+    companyName: "CordeXGen Innovations (PVT) LTD",
+    contactEmail: "hello@cordexgen.com",
+    availability: "Project inquiries welcome",
+  },
+  hero: {
+    statusBadge: "DIGITAL INNOVATION & ENGINEERING STUDIO",
+    eyebrow: "WELCOME TO CORDEXGEN INNOVATIONS",
+    headingLine1: "Building The Future Of",
+    headingHighlight: "Digital",
+    headingLine2: "Innovation.",
+    description:
+      "We transform ambitious ideas into high-impact digital products. From responsive web and mobile platforms to custom enterprise software and applied AI, we engineer systems built to scale.",
+    primaryCta: "Explore Portfolio ↗",
+    secondaryCta: "▶ Watch Agency Reel",
+  },
+  trustItems: [...TRUST_ITEMS],
+  about: {
+    eyebrow: "ABOUT CORDEXGEN",
+    heading: "Technology That",
+    headingHighlight: "Moves You Forward.",
+    description:
+      "CordeXGen Innovations (PVT) LTD partners with founders, product leaders, and enterprises to ship fast web applications, cross-platform mobile apps, bespoke software, and intelligent digital workflows tailored to measurable business goals.",
+    studioImage: "/images/about-studio.jpg",
+    studioTitle: "CordeXGen Innovations Studio",
+    studioSubtitle: "Beyond Technology · Built for Scale",
+    studioSla: "99.98% SLA",
+    features: [...ABOUT_FEATURES],
+  },
+  companyValues: COMPANY_VALUES.map((v) => ({ ...v })),
+  services: SERVICES.map((s) => ({ ...s })),
+  serviceDetails: SERVICE_DETAILS.map((s) => ({
+    ...s,
+    deliverables: [...s.deliverables],
+  })),
+  projects: PROJECTS.map((p) => ({ ...p, stack: [...p.stack] })),
+  kpis: KPI_STATS.map((k) => ({ ...k })),
+  impressions: CLIENT_IMPRESSIONS.map((i) => ({ ...i })),
+  techStack: [...TECH_STACK],
+  processSteps: PROCESS_STEPS.map((p) => ({ ...p })),
+  careers: {
+    perks: [...CAREER_PERKS],
+    openRoles: OPEN_ROLES.map((r) => ({ ...r })),
+  },
+};
