@@ -20,26 +20,35 @@ export default async function CareersPage() {
       <Navbar />
       <main className="subpage-main">
         <section className="subpage-hero">
-          <div className="container">
-            <div className="eyebrow">CAREERS AT CORDEXGEN</div>
-            <h1 className="subpage-title">
-              Build What&apos;s Next{" "}
-              <span className="gradient">With Us.</span>
-            </h1>
-            <p className="section-desc subpage-lead">
-              We&apos;re a builder-first engineering studio where designers and
-              developers ship real products with clean architecture and high
-              autonomy.
-            </p>
-            <div
-              className="tech-grid"
-              style={{ justifyContent: "flex-start", marginTop: "28px" }}
-            >
-              {config.careers.perks.map((perk) => (
-                <span key={perk} className="tech-item">
-                  ✦ {perk}
-                </span>
-              ))}
+          <div className="container subpage-hero-grid">
+            <div>
+              <div className="eyebrow">CAREERS AT CORDEXGEN</div>
+              <h1 className="subpage-title">
+                Build What&apos;s Next{" "}
+                <span className="gradient">With Us.</span>
+              </h1>
+              <p className="section-desc subpage-lead">
+                We&apos;re a builder-first engineering studio where designers and
+                developers ship real products with clean architecture and high
+                autonomy.
+              </p>
+              <div
+                className="tech-grid"
+                style={{ justifyContent: "flex-start", marginTop: "28px" }}
+              >
+                {config.careers.perks.map((perk) => (
+                  <span key={perk} className="tech-item">
+                    ✦ {perk}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="subpage-hero-media">
+              <img
+                src="/images/careers-team.jpg"
+                alt="CordeXGen Innovations engineering and design workspace"
+              />
             </div>
           </div>
         </section>

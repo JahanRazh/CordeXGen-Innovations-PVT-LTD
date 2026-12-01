@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { SERVICE_DETAILS } from "@/data/siteData";
 import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 import { BackToTop } from "./BackToTop";
 import { ContactSection } from "./ContactSection";
@@ -83,20 +85,30 @@ export function LandingPage({ config = DEFAULT_SITE_CONFIG }: LandingPageProps) 
               </p>
             </div>
             <div className="grid-4">
-              {config.services.map((svc) => (
-                <article key={svc.title} className="service reveal">
-                  <div className="service-icon">{svc.icon}</div>
-                  <h3>{svc.title}</h3>
-                  <p>{svc.description}</p>
-                  <a
-                    className="learn"
-                    href="#contact"
-                    onClick={() => setSelectedService(svc.selectService)}
-                  >
-                    Discuss a project ↗
-                  </a>
-                </article>
-              ))}
+              {config.services.map((svc, idx) => {
+                const detailSlug =
+                  SERVICE_DETAILS[idx]?.slug ||
+                  svc.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                return (
+                  <article key={svc.title} className="service reveal">
+                    <div className="service-icon">{svc.icon}</div>
+                    <h3>{svc.title}</h3>
+                    <p>{svc.description}</p>
+                    <div className="service-card-links">
+                      <Link href={`/services/${detailSlug}`} className="learn">
+                        Learn more ↗
+                      </Link>
+                      <a
+                        className="learn"
+                        href="#contact"
+                        onClick={() => setSelectedService(svc.selectService)}
+                      >
+                        Discuss ↗
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

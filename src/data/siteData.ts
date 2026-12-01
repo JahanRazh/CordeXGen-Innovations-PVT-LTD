@@ -361,10 +361,16 @@ export interface CompanyValue {
 }
 
 export interface ServiceDetail {
+  slug: string;
   icon: string;
+  image: string;
   title: string;
   tagline: string;
   description: string;
+  selectService: string;
+  category: Exclude<ProjectCategory, "all">;
+  techUsed: string[];
+  outcomes: string[];
   deliverables: string[];
 }
 
@@ -405,11 +411,21 @@ export const COMPANY_VALUES: CompanyValue[] = [
 
 export const SERVICE_DETAILS: ServiceDetail[] = [
   {
+    slug: "web-development",
     icon: "🌐",
+    image: "/images/service-web.jpg",
     title: "Web Development",
     tagline: "Sub-second marketing sites, SaaS platforms & storefronts",
     description:
       "We architect responsive web applications with Next.js, React, and edge delivery so your brand loads fast, ranks well, and converts visitors into customers.",
+    selectService: "Web Development",
+    category: "web",
+    techUsed: ["Next.js", "React.js", "TypeScript", "Edge CDN", "Stripe"],
+    outcomes: [
+      "Sub-second page transitions & Core Web Vitals",
+      "SEO-ready server rendering & structured metadata",
+      "Conversion-optimized responsive UI across devices",
+    ],
     deliverables: [
       "Custom Next.js & TypeScript web applications",
       "High-converting e-commerce & checkout flows",
@@ -418,11 +434,21 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
   },
   {
+    slug: "mobile-development",
     icon: "📱",
+    image: "/images/service-mobile.jpg",
     title: "Mobile Development",
     tagline: "Cross-platform iOS & Android experiences",
     description:
       "From consumer fintech to field-ops apps, we build smooth mobile experiences with resilient offline state, push notifications, and biometric security.",
+    selectService: "Mobile App Development",
+    category: "mobile",
+    techUsed: ["Flutter", "React Native", "Firebase", "REST APIs", "Biometrics"],
+    outcomes: [
+      "Single codebase for iOS & Android with native feel",
+      "Resilient offline-first sync & push notifications",
+      "End-to-end App Store & Play Store deployment",
+    ],
     deliverables: [
       "Flutter & React Native iOS/Android apps",
       "Real-time sync, offline caching & push alerts",
@@ -431,11 +457,21 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
   },
   {
+    slug: "software-solutions",
     icon: "⚙️",
+    image: "/images/service-software.jpg",
     title: "Software Solutions",
     tagline: "Bespoke internal platforms & enterprise automation",
     description:
       "Replace fragmented spreadsheets and manual approvals with unified operational hubs tailored to your exact workflows and compliance needs.",
+    selectService: "Software Development",
+    category: "software",
+    techUsed: ["Node.js", "Python", "PostgreSQL", "MySQL", "Microservices"],
+    outcomes: [
+      "Unified operations replacing manual spreadsheets",
+      "Real-time executive telemetry & audit trails",
+      "Scalable role-based permissions & APIs",
+    ],
     deliverables: [
       "Custom ERP, inventory & dispatch portals",
       "Microservices & event-driven backend APIs",
@@ -444,11 +480,21 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     ],
   },
   {
+    slug: "ai-it-solutions",
     icon: "🤖",
+    image: "/images/service-ai.jpg",
     title: "AI & IT Solutions",
     tagline: "Intelligent workflows & cloud modernization",
     description:
       "Integrate practical AI pipelines, document triage, and automated customer workflows into your existing cloud infrastructure.",
+    selectService: "AI & IT Solutions",
+    category: "ai",
+    techUsed: ["Python", "AI / ML", "FastAPI", "RAG Pipelines", "Cloud CI/CD"],
+    outcomes: [
+      "65%+ reduction in manual document & ticket triage",
+      "Human-in-the-loop accuracy & auditability",
+      "Hardened cloud infrastructure with 99.98% SLA",
+    ],
     deliverables: [
       "LLM-powered assistants & RAG knowledge bases",
       "Automated document & ticket triage pipelines",

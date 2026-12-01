@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { NAV_ITEMS } from "@/data/siteData";
+import { useEffect, useRef, useState } from "react";
+import { NAV_ITEMS, SERVICE_DETAILS } from "@/data/siteData";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!isHome) {
-      setActiveId(pathname.replace("/", ""));
+      setActiveId(pathname.startsWith("/services") ? "services" : pathname.replace("/", ""));
       return;
     }
 
@@ -34,6 +36,19 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome, pathname]);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <header>
       <nav className="container">
@@ -51,11 +66,70 @@ export function Navbar() {
         </button>
         <div className={`nav-links${menuOpen ? " open" : ""}`}>
           {NAV_ITEMS.map((item) => {
+            if (item.id === "services") {
+              return (
+                <div
+                  key={item.id}
+                  ref={dropdownRef}
+                  className={`nav-dropdown${servicesOpen ? " open" : ""}`}
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <button
+                    type="button"
+                    className={`nav-dropdown-trigger${
+                      activeId === "services" ? " active" : ""
+                    }`}
+                    aria-expanded={servicesOpen}
+                    onClick={() => setServicesOpen((prev) => !prev)}
+                  >
+                    Services <span className="nav-caret">▾</span>
+                  </button>
+                  <div className="nav-dropdown-menu" role="menu">
+                    <div className="nav-dropdown-header">
+                      SOLUTIONS FOR A DIGITAL WORLD
+                    </div>
+                    {SERVICE_DETAILS.map((svc) => (
+                      <Link
+                        key={svc.slug}
+                        href={`/services/${svc.slug}`}
+                        role="menuitem"
+                        className={`nav-dropdown-item${
+                          pathname === `/services/${svc.slug}` ? " active" : ""
+                        }`}
+                        onClick={() => {
+                          setServicesOpen(false);
+                          setMenuOpen(false);
+                        }}
+                      >
+                        <span className="nav-dropdown-icon">{svc.icon}</span>
+                        <div>
+                          <strong>{svc.title}</strong>
+                          <small>{svc.tagline}</small>
+                        </div>
+                      </Link>
+                    ))}
+                    <Link
+                      href="/services"
+                      role="menuitem"
+                      className="nav-dropdown-footer"
+                      onClick={() => {
+                        setServicesOpen(false);
+                        setMenuOpen(false);
+                      }}
+                    >
+                      View All Services ↗
+                    </Link>
+                  </div>
+                </div>
+              );
+            }
+
             const href =
-              item.id === "about" || item.id === "services"
+              item.id === "about"
                 ? isHome
-                  ? `#${item.id}`
-                  : `/${item.id}`
+                  ? "#about"
+                  : "/about"
                 : isHome
                   ? `#${item.id}`
                   : `/#${item.id}`;

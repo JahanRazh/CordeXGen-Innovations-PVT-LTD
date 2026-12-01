@@ -37,21 +37,34 @@ export default async function ServicesPage() {
           <div className="container">
             <div className="subpage-cards-2">
               {config.serviceDetails.map((service) => (
-                <article key={service.title} className="service subpage-card">
-                  <div className="service-icon">{service.icon}</div>
-                  <h3>{service.title}</h3>
-                  <p className="subpage-card-tagline">{service.tagline}</p>
-                  <p>{service.description}</p>
-                  <ul className="deliverable-list">
-                    {service.deliverables.map((item) => (
-                      <li key={item}>
-                        <span className="check">✦</span> {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/#contact" className="learn">
-                    Request a scope estimate ↗
-                  </Link>
+                <article key={service.title} className="service subpage-card service-visual-card">
+                  <div className="service-card-banner">
+                    <img
+                      src={service.image || "/images/service-web.jpg"}
+                      alt={`${service.title} illustration`}
+                    />
+                  </div>
+                  <div className="service-card-body">
+                    <div className="service-icon">{service.icon}</div>
+                    <h3>{service.title}</h3>
+                    <p className="subpage-card-tagline">{service.tagline}</p>
+                    <p>{service.description}</p>
+                    <ul className="deliverable-list">
+                      {service.deliverables.map((item) => (
+                        <li key={item}>
+                          <span className="check">✦</span> {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="service-card-links">
+                      <Link href={`/services/${service.slug}`} className="learn">
+                        Explore Service Details ↗
+                      </Link>
+                      <Link href="/#contact" className="learn">
+                        Request Estimate ↗
+                      </Link>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
