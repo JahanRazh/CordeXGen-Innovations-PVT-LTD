@@ -2078,3 +2078,176 @@ html[data-theme="light"] .nav-dropdown-menu {
     grid-template-columns: 1fr;
   }
 }
+
+/* COMPREHENSIVE MULTI-DEVICE RESPONSIVE REFINEMENTS */
+html,
+body {
+  overflow-x: clip;
+}
+
+.logo {
+  font-size: clamp(20px, 4.2vw, 27px);
+}
+
+.modal-card {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+@media (max-width: 980px) {
+  .about-grid,
+  .contact-grid,
+  .subpage-cards-2 {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero-grid {
+    padding-top: 118px;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links.open {
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    gap: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-upload-row {
+    flex-wrap: wrap;
+  }
+
+  .admin-search-input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .admin-inquiry-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .toast {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    height: 72px;
+  }
+
+  .nav-links {
+    top: 71px;
+  }
+
+  .nav-actions .btn {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .bulb-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-grid {
+    padding-top: 104px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .hero-actions .outline-btn {
+    width: 100%;
+  }
+
+  .stage-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stage-tab {
+    flex: 1;
+    padding: 7px 8px;
+    font-size: 10.5px;
+    text-align: center;
+  }
+
+  .emblem-view {
+    min-height: 320px;
+    padding: 20px 12px;
+  }
+
+  .stage-3d {
+    width: min(260px, 76vw);
+    height: min(260px, 76vw);
+  }
+
+  .ring-outer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ring-inner {
+    width: 80%;
+    height: 80%;
+  }
+
+  .core {
+    width: 58%;
+    height: 58%;
+    border-radius: 24px;
+  }
+
+  .core strong {
+    font-size: 28px;
+  }
+
+  .tag-one {
+    top: 6px;
+    right: 0;
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .tag-two {
+    bottom: 8px;
+    left: 0;
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .contact-form,
+  .admin-card,
+  .role-card {
+    padding: 22px 18px;
+  }
+
+  .modal-body {
+    padding: 20px 18px;
+  }
+
+  .modal-image {
+    height: 180px;
+  }
+
+  #topBtn {
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
