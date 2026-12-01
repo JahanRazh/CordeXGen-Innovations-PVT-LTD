@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { NAV_ITEMS } from "@/data/siteData";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -51,9 +52,12 @@ export function Navbar() {
             </a>
           ))}
         </div>
-        <a className="btn" href="#contact">
-          Let&apos;s Talk ↗
-        </a>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a className="btn" href="#contact">
+            Let&apos;s Talk ↗
+          </a>
+        </div>
       </nav>
     </header>
   );
