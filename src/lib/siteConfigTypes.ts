@@ -40,6 +40,14 @@ export interface SiteConfig {
     primaryCta: string;
     secondaryCta: string;
   };
+  emblem: {
+    style?: "prism" | "orbital" | "hex";
+    image: string;
+    centerCode: string;
+    centerSubtitle: string;
+    tagOne: string;
+    tagTwo: string;
+  };
   trustItems: string[];
   about: {
     eyebrow: string;
@@ -85,6 +93,14 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       "We transform ambitious ideas into high-impact digital products. From responsive web and mobile platforms to custom enterprise software and applied AI, we engineer systems built to scale.",
     primaryCta: "Explore Portfolio ↗",
     secondaryCta: "▶ Watch Agency Reel",
+  },
+  emblem: {
+    style: "prism",
+    image: "",
+    centerCode: "CXG",
+    centerSubtitle: "INNOVATE / CREATE",
+    tagOne: "✦ Smart Technology",
+    tagTwo: "⌘ Digital Solutions",
   },
   trustItems: [...TRUST_ITEMS],
   about: {

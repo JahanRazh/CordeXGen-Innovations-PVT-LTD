@@ -8,9 +8,13 @@ const TOTAL_DURATION = 16; // 16s loop (4s per chapter)
 
 interface HeroSectionProps {
   hero?: SiteConfig["hero"];
+  emblem?: SiteConfig["emblem"];
 }
 
-export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProps) {
+export function HeroSection({
+  hero = DEFAULT_SITE_CONFIG.hero,
+  emblem = DEFAULT_SITE_CONFIG.emblem,
+}: HeroSectionProps) {
   const [mode, setMode] = useState<"reel" | "3d">("reel");
   const [playing, setPlaying] = useState(true);
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -389,18 +393,31 @@ export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProp
             {/* Interactive 3D Emblem Stage */}
             <div className={`emblem-view${mode === "3d" ? " active" : ""}`}>
               <div
-                className="stage-3d"
+                className={`stage-3d stage-3d--${emblem.style || "prism"}`}
                 ref={stage3dRef}
                 aria-label="Interactive CordeXGen 3D emblem"
               >
+                <div className="emblem-aura" />
                 <div className="ring ring-outer" />
                 <div className="ring ring-inner" />
+                <div className="ring ring-gyro" />
                 <div className="core">
-                  <strong>CXG</strong>
-                  <small>INNOVATE / CREATE</small>
+                  <div className="core-sheen" />
+                  {emblem.image ? (
+                    <img
+                      src={emblem.image}
+                      alt={emblem.centerCode || "CordeXGen 3D Core Emblem"}
+                      className="core-image"
+                    />
+                  ) : (
+                    <>
+                      <strong>{emblem.centerCode}</strong>
+                      <small>{emblem.centerSubtitle}</small>
+                    </>
+                  )}
                 </div>
-                <div className="float-tag tag-one">✦ Smart Technology</div>
-                <div className="float-tag tag-two">⌘ Digital Solutions</div>
+                <div className="float-tag tag-one">{emblem.tagOne}</div>
+                <div className="float-tag tag-two">{emblem.tagTwo}</div>
               </div>
             </div>
           </div>

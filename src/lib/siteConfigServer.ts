@@ -10,6 +10,7 @@ function mergeWithDefaults(partial: Partial<SiteConfig> | undefined): SiteConfig
   return {
     brand: { ...DEFAULT_SITE_CONFIG.brand, ...partial.brand },
     hero: { ...DEFAULT_SITE_CONFIG.hero, ...partial.hero },
+    emblem: { ...DEFAULT_SITE_CONFIG.emblem, ...partial.emblem },
     trustItems: partial.trustItems ?? DEFAULT_SITE_CONFIG.trustItems,
     about: { ...DEFAULT_SITE_CONFIG.about, ...partial.about },
     companyValues: partial.companyValues ?? DEFAULT_SITE_CONFIG.companyValues,

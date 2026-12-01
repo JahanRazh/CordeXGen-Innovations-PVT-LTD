@@ -25,7 +25,7 @@ export function LandingPage({ config = DEFAULT_SITE_CONFIG }: LandingPageProps) 
       <Navbar />
 
       <main>
-        <HeroSection hero={config.hero} />
+        <HeroSection hero={config.hero} emblem={config.emblem} />
 
         {/* TRUST BAR */}
         <div className="trust">

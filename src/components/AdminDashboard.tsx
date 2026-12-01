@@ -687,6 +687,150 @@ export function AdminDashboard({
                   </div>
                 </div>
               </section>
+
+              <section className="admin-card">
+                <h2>✦ 3D Core Emblem</h2>
+                <div className="form-grid">
+                  <div className="field full">
+                    <label>3D Emblem Visual Style</label>
+                    <select
+                      value={config.emblem.style || "prism"}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          emblem: {
+                            ...config.emblem,
+                            style: e.target.value as
+                              | "prism"
+                              | "orbital"
+                              | "hex",
+                          },
+                        })
+                      }
+                    >
+                      <option value="prism">
+                        Holographic Prism (3D Gyroscope)
+                      </option>
+                      <option value="orbital">Classic Orbital Rings</option>
+                      <option value="hex">Cyber Hex Shield</option>
+                    </select>
+                  </div>
+                  <div className="field full">
+                    <label>
+                      Emblem Center Image URL (optional — replaces monogram when
+                      set)
+                    </label>
+                    <div className="admin-upload-row">
+                      {config.emblem.image && (
+                        <img
+                          src={config.emblem.image}
+                          alt="3D Emblem preview"
+                          className="admin-thumb"
+                        />
+                      )}
+                      <input
+                        placeholder="Leave empty for CXG monogram, or upload/paste image URL"
+                        value={config.emblem.image}
+                        onChange={(e) =>
+                          setConfig({
+                            ...config,
+                            emblem: { ...config.emblem, image: e.target.value },
+                          })
+                        }
+                      />
+                      <label className="outline-btn admin-upload-btn">
+                        {uploadingKey === "emblem"
+                          ? "Uploading..."
+                          : "Upload Image"}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              uploadImage("emblem", file, (url) =>
+                                setConfig((prev) => ({
+                                  ...prev,
+                                  emblem: { ...prev.emblem, image: url },
+                                }))
+                              );
+                            }
+                          }}
+                        />
+                      </label>
+                      {config.emblem.image && (
+                        <button
+                          type="button"
+                          className="admin-delete-btn"
+                          onClick={() =>
+                            setConfig({
+                              ...config,
+                              emblem: { ...config.emblem, image: "" },
+                            })
+                          }
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="field">
+                    <label>Center Monogram (when no image)</label>
+                    <input
+                      value={config.emblem.centerCode}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          emblem: {
+                            ...config.emblem,
+                            centerCode: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Center Subtitle (when no image)</label>
+                    <input
+                      value={config.emblem.centerSubtitle}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          emblem: {
+                            ...config.emblem,
+                            centerSubtitle: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Floating Tag 1</label>
+                    <input
+                      value={config.emblem.tagOne}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          emblem: { ...config.emblem, tagOne: e.target.value },
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Floating Tag 2</label>
+                    <input
+                      value={config.emblem.tagTwo}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          emblem: { ...config.emblem, tagTwo: e.target.value },
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+              </section>
             </div>
           )}
 
