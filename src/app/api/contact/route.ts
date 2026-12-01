@@ -6,6 +6,7 @@ import {
   buildClientConfirmationHtml,
   buildTeamInquiryHtml,
 } from "@/lib/emailTemplates";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 interface ContactPayload {
   name?: string;
@@ -14,13 +15,30 @@ interface ContactPayload {
   message?: string;
 }
 
+function stripHeaderControlChars(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`contact:${ip}`, 5, 15 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: `Too many requests. Please wait ${limit.retryAfterSeconds}s before trying again.`,
+      },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = (await request.json()) as ContactPayload;
-    const name = body.name?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const service = body.service?.trim() || "General Inquiry";
-    const message = body.message?.trim() ?? "";
+    const name = stripHeaderControlChars(body.name ?? "").slice(0, 120);
+    const email = stripHeaderControlChars(body.email ?? "").slice(0, 200);
+    const service =
+      stripHeaderControlChars(body.service ?? "General Inquiry").slice(0, 100) ||
+      "General Inquiry";
+    const message = (body.message?.trim() ?? "").slice(0, 5000);
 
     if (!name || !email || !message) {
       return NextResponse.json(

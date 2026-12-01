@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/adminAuth";
+import { requireAdmin } from "@/lib/adminAuth";
 import { adminApp } from "@/lib/firebaseAdmin";
 
 export interface InquiryRecord {
@@ -13,10 +13,15 @@ export interface InquiryRecord {
   createdAt: string;
 }
 
+const VALID_STATUSES = new Set<InquiryRecord["status"]>([
+  "new",
+  "in_progress",
+  "replied",
+]);
+
 export async function GET() {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
 
   try {
     const db = getFirestore(adminApp);
@@ -53,18 +58,17 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
 
   try {
     const { id, status } = (await request.json()) as {
       id?: string;
       status?: InquiryRecord["status"];
     };
-    if (!id || !status) {
+    if (!id || !status || !VALID_STATUSES.has(status)) {
       return NextResponse.json(
-        { error: "Missing inquiry id or status." },
+        { error: "Invalid inquiry id or status." },
         { status: 400 }
       );
     }
@@ -82,9 +86,8 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
 
   try {
     const { id } = (await request.json()) as { id?: string };

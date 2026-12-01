@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/adminAuth";
+import { requireAdmin } from "@/lib/adminAuth";
 import {
   getSiteConfig,
   resetSiteConfig,
@@ -8,23 +8,33 @@ import {
 } from "@/lib/siteConfigServer";
 import type { SiteConfig } from "@/lib/siteConfigTypes";
 
+function revalidateAllPublicPages() {
+  revalidatePath("/");
+  revalidatePath("/about");
+  revalidatePath("/services");
+  revalidatePath("/careers");
+}
+
 export async function GET() {
   const config = await getSiteConfig();
   return NextResponse.json(config);
 }
 
 export async function PUT(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
 
   try {
-    const body = (await request.json()) as SiteConfig;
-    const saved = await saveSiteConfig(body);
-    revalidatePath("/");
-    revalidatePath("/about");
-    revalidatePath("/services");
-    revalidatePath("/careers");
+    const body = (await request.json()) as Partial<SiteConfig>;
+    if (!body || typeof body !== "object" || !body.brand || !body.hero) {
+      return NextResponse.json(
+        { error: "Invalid site configuration payload." },
+        { status: 400 }
+      );
+    }
+
+    const saved = await saveSiteConfig(body as SiteConfig);
+    revalidateAllPublicPages();
     return NextResponse.json(saved);
   } catch (error) {
     console.error("Failed to save site config:", error);
@@ -36,16 +46,12 @@ export async function PUT(request: Request) {
 }
 
 export async function DELETE() {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin();
+  if (unauthorized) return unauthorized;
 
   try {
     const reset = await resetSiteConfig();
-    revalidatePath("/");
-    revalidatePath("/about");
-    revalidatePath("/services");
-    revalidatePath("/careers");
+    revalidateAllPublicPages();
     return NextResponse.json(reset);
   } catch (error) {
     console.error("Failed to reset site config:", error);
