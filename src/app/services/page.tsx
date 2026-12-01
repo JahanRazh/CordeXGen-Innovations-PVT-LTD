@@ -7,9 +7,10 @@ import { getSiteConfig } from "@/lib/siteConfigServer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Services | CordeXGen Innovations (PVT) LTD",
+  title: "Services",
   description:
     "Explore CordeXGen Innovations services: Web Development, Mobile Applications, Custom Software Solutions, and Applied AI.",
+  alternates: { canonical: "/services" },
 };
 
 export default async function ServicesPage() {

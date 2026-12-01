@@ -7,9 +7,10 @@ import { getSiteConfig } from "@/lib/siteConfigServer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About Us | CordeXGen Innovations (PVT) LTD",
+  title: "About Us",
   description:
     "Learn about CordeXGen Innovations (PVT) LTD—our mission, engineering values, and how we partner with teams worldwide.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

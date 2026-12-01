@@ -3,8 +3,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | CordeXGen Innovations (PVT) LTD",
+  title: "Privacy Policy",
   description: "Privacy Policy for CordeXGen Innovations (PVT) LTD.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

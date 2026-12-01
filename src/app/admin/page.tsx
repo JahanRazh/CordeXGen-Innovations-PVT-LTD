@@ -6,8 +6,12 @@ import { getSiteConfig } from "@/lib/siteConfigServer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Panel | CordeXGen Innovations (PVT) LTD",
+  title: "Admin Panel",
   description: "Customize website content, images, services, and portfolio.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AdminPage() {

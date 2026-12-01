@@ -3,8 +3,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | CordeXGen Innovations (PVT) LTD",
+  title: "Terms of Service",
   description: "Terms of Service for CordeXGen Innovations (PVT) LTD.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

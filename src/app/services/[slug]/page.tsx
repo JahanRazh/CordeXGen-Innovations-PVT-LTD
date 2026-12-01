@@ -26,8 +26,14 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${service.title} | CordeXGen Innovations (PVT) LTD`,
+    title: service.title,
     description: service.description,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.title} | CordeXGen Innovations (PVT) LTD`,
+      description: service.description,
+      images: [{ url: service.image || "/images/service-web.jpg" }],
+    },
   };
 }
 
