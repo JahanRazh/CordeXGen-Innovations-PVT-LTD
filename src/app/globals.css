@@ -3175,3 +3175,20 @@ html[data-theme="light"] .hero-line-accent {
   background-clip: text;
   color: transparent;
 }
+
+/* DARK MODE LOGO CLARITY (NO BOX, CRISP HALO + CYAN GLOW) */
+.nav-full-logo,
+.footer-full-logo {
+  filter:
+    brightness(1.22)
+    contrast(1.08)
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, .95))
+    drop-shadow(0 0 6px rgba(255, 255, 255, .55))
+    drop-shadow(0 0 14px rgba(0, 229, 255, .35));
+  transition: filter .25s ease, transform .25s ease;
+}
+
+html[data-theme="light"] .nav-full-logo,
+html[data-theme="light"] .footer-full-logo {
+  filter: none;
+}
