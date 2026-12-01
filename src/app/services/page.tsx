@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { PROCESS_STEPS, SERVICE_DETAILS } from "@/data/siteData";
+
+export const metadata: Metadata = {
+  title: "Services | CordeXGen Innovations (PVT) LTD",
+  description:
+    "Explore CordeXGen Innovations services: Web Development, Mobile Applications, Custom Software Solutions, and Applied AI.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="subpage-main">
+        <section className="subpage-hero">
+          <div className="container">
+            <div className="eyebrow">OUR SERVICES</div>
+            <h1 className="subpage-title">
+              End-To-End <span className="gradient">Digital Engineering.</span>
+            </h1>
+            <p className="section-desc subpage-lead">
+              From initial architecture and UI/UX design to cloud deployment and
+              applied AI, we deliver reliable software tailored to measurable
+              goals.
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="subpage-cards-2">
+              {SERVICE_DETAILS.map((service) => (
+                <article key={service.title} className="service subpage-card">
+                  <div className="service-icon">{service.icon}</div>
+                  <h3>{service.title}</h3>
+                  <p className="subpage-card-tagline">{service.tagline}</p>
+                  <p>{service.description}</p>
+                  <ul className="deliverable-list">
+                    {service.deliverables.map((item) => (
+                      <li key={item}>
+                        <span className="check">✦</span> {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/#contact" className="learn">
+                    Request a scope estimate ↗
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section process">
+          <div className="container">
+            <div className="center">
+              <div className="eyebrow">DELIVERY PROCESS</div>
+              <h2 className="section-heading">
+                From Idea To <span className="gradient">Production.</span>
+              </h2>
+            </div>
+            <div className="process-grid">
+              {PROCESS_STEPS.map((step) => (
+                <div key={step.number} className="step">
+                  <div className="step-number">{step.number}</div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

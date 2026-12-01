@@ -12,6 +12,7 @@ import {
 } from "@/data/siteData";
 import { BackToTop } from "./BackToTop";
 import { ContactSection } from "./ContactSection";
+import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
 import { PortfolioSection } from "./PortfolioSection";
@@ -19,7 +20,6 @@ import { ScrollReveal } from "./ScrollReveal";
 
 export function LandingPage() {
   const [selectedService, setSelectedService] = useState("Web Development");
-  const currentYear = new Date().getFullYear();
 
   return (
     <>
@@ -212,30 +212,7 @@ export function LandingPage() {
         />
       </main>
 
-      <footer>
-        <div className="container">
-          <div className="footer-top">
-            <div>
-              <a href="#home" className="logo">
-                Corde<span>XGen.</span>
-              </a>
-              <p>Connecting Ideas. Creating Digital Futures.</p>
-            </div>
-            <div className="footer-links">
-              <a href="#about">About</a>
-              <a href="#services">Services</a>
-              <a href="#portfolio">Portfolio</a>
-              <a href="#impressions">Impressions</a>
-              <a href="#technology">Technology</a>
-              <a href="#contact">Contact</a>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            © {currentYear} CordeXGen Innovations (PVT) LTD. All Rights
-            Reserved.
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       <BackToTop />
     </>

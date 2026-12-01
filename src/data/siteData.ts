@@ -353,3 +353,149 @@ export const SERVICE_OPTIONS = [
   "AI & IT Solutions",
   "Other",
 ] as const;
+
+export interface CompanyValue {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceDetail {
+  icon: string;
+  title: string;
+  tagline: string;
+  description: string;
+  deliverables: string[];
+}
+
+export interface OpenRole {
+  title: string;
+  department: string;
+  type: string;
+  location: string;
+  summary: string;
+}
+
+export const COMPANY_VALUES: CompanyValue[] = [
+  {
+    number: "01",
+    title: "Engineering Rigor",
+    description:
+      "Clean architecture, automated checks, and maintainable codebases built to outlast initial launch.",
+  },
+  {
+    number: "02",
+    title: "Outcome Obsessed",
+    description:
+      "Every feature is measured against business KPIs—conversion lift, latency, and operational speed.",
+  },
+  {
+    number: "03",
+    title: "Transparent Delivery",
+    description:
+      "Weekly demos, clear milestones, and direct access to the engineers building your product.",
+  },
+  {
+    number: "04",
+    title: "Practical AI",
+    description:
+      "Applied intelligence and automation where they genuinely reduce manual effort and improve accuracy.",
+  },
+];
+
+export const SERVICE_DETAILS: ServiceDetail[] = [
+  {
+    icon: "🌐",
+    title: "Web Development",
+    tagline: "Sub-second marketing sites, SaaS platforms & storefronts",
+    description:
+      "We architect responsive web applications with Next.js, React, and edge delivery so your brand loads fast, ranks well, and converts visitors into customers.",
+    deliverables: [
+      "Custom Next.js & TypeScript web applications",
+      "High-converting e-commerce & checkout flows",
+      "Role-based admin portals & CMS integration",
+      "Core Web Vitals & technical SEO optimization",
+    ],
+  },
+  {
+    icon: "📱",
+    title: "Mobile Development",
+    tagline: "Cross-platform iOS & Android experiences",
+    description:
+      "From consumer fintech to field-ops apps, we build smooth mobile experiences with resilient offline state, push notifications, and biometric security.",
+    deliverables: [
+      "Flutter & React Native iOS/Android apps",
+      "Real-time sync, offline caching & push alerts",
+      "Secure REST & GraphQL API integrations",
+      "App Store & Google Play release management",
+    ],
+  },
+  {
+    icon: "⚙️",
+    title: "Software Solutions",
+    tagline: "Bespoke internal platforms & enterprise automation",
+    description:
+      "Replace fragmented spreadsheets and manual approvals with unified operational hubs tailored to your exact workflows and compliance needs.",
+    deliverables: [
+      "Custom ERP, inventory & dispatch portals",
+      "Microservices & event-driven backend APIs",
+      "Executive analytics & live telemetry dashboards",
+      "Role-based access control & audit logging",
+    ],
+  },
+  {
+    icon: "🤖",
+    title: "AI & IT Solutions",
+    tagline: "Intelligent workflows & cloud modernization",
+    description:
+      "Integrate practical AI pipelines, document triage, and automated customer workflows into your existing cloud infrastructure.",
+    deliverables: [
+      "LLM-powered assistants & RAG knowledge bases",
+      "Automated document & ticket triage pipelines",
+      "Cloud migration, CI/CD & observability setup",
+      "API security hardening & SLA monitoring",
+    ],
+  },
+];
+
+export const OPEN_ROLES: OpenRole[] = [
+  {
+    title: "Senior Full-Stack Engineer (Next.js / Node.js)",
+    department: "Web Engineering",
+    type: "Full-Time",
+    location: "Remote / Hybrid (Sri Lanka)",
+    summary:
+      "Lead architecture and delivery for client SaaS platforms, APIs, and high-traffic web applications.",
+  },
+  {
+    title: "Mobile Application Developer (Flutter / React Native)",
+    department: "Mobile Craft",
+    type: "Full-Time",
+    location: "Remote / Hybrid (Sri Lanka)",
+    summary:
+      "Build polished cross-platform iOS and Android apps with smooth animations and offline-first sync.",
+  },
+  {
+    title: "Applied AI & Backend Engineer (Python / FastAPI)",
+    department: "AI & Systems",
+    type: "Full-Time",
+    location: "Remote / Hybrid (Sri Lanka)",
+    summary:
+      "Design data pipelines, model inference APIs, and intelligent workflow automations for enterprise clients.",
+  },
+  {
+    title: "UI/UX Product Designer",
+    department: "Design Studio",
+    type: "Full-Time / Contract",
+    location: "Remote",
+    summary:
+      "Craft interactive prototypes, design systems, and conversion-focused web and mobile interfaces.",
+  },
+];
+
+export const CAREER_PERKS = [
+  "Flexible remote-first schedule",
+  "Direct ownership of real production products",
+  "Modern tech stack (Next.js, Flutter, Python, Cloud)",
+  "Continuous learning & certification support",
+] as const;
