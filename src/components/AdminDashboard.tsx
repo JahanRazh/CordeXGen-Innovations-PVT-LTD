@@ -282,8 +282,15 @@ export function AdminDashboard({
       <div className="admin-auth-wrap">
         <div className="admin-auth-card">
           <div className="admin-auth-top">
-            <Link href="/" className="logo">
-              Corde<span>XGen.</span>
+            <Link href="/" className="logo brand-lockup">
+              <img
+                src="/images/logo/logo XGen.png"
+                alt="CordeXGen logo"
+                className="brand-mark-img"
+              />
+              <span>
+                Corde<span className="brand-accent">XGen.</span>
+              </span>
             </Link>
             <ThemeToggle />
           </div>
@@ -327,8 +334,15 @@ export function AdminDashboard({
       {/* LEFT SIDEBAR */}
       <aside className="admin-sidebar">
         <div className="admin-sidebar-brand">
-          <Link href="/" className="logo">
-            Corde<span>XGen.</span>
+          <Link href="/" className="logo brand-lockup">
+            <img
+              src="/images/logo/logo XGen.png"
+              alt="CordeXGen logo"
+              className="brand-mark-img"
+            />
+            <span>
+              Corde<span className="brand-accent">XGen.</span>
+            </span>
           </Link>
           <span className="admin-badge">CMS</span>
         </div>

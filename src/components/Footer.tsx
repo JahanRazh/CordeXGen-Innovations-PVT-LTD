@@ -13,9 +13,12 @@ export function Footer({ brand = DEFAULT_SITE_CONFIG.brand }: FooterProps) {
       <div className="container">
         <div className="footer-top">
           <div>
-            <Link href="/#home" className="logo">
-              {brand.logoPrimary}
-              <span>{brand.logoAccent}</span>
+            <Link href="/#home" className="footer-logo-wrap">
+              <img
+                src="/images/logo/CordeXGen Full Logo .png"
+                alt={brand.companyName}
+                className="footer-full-logo"
+              />
             </Link>
             <p>{brand.tagline}</p>
           </div>

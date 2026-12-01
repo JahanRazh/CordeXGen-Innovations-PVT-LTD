@@ -52,8 +52,12 @@ export function Navbar() {
   return (
     <header>
       <nav className="container">
-        <Link href="/#home" className="logo">
-          Corde<span>XGen.</span>
+        <Link href="/#home" className="nav-full-logo-wrap" aria-label="CordeXGen Innovations Home">
+          <img
+            src="/images/logo/CordeXGen Full Logo .png"
+            alt="CordeXGen Innovations (PVT) LTD"
+            className="nav-full-logo"
+          />
         </Link>
         <button
           type="button"

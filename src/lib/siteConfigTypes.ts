@@ -96,7 +96,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   emblem: {
     style: "prism",
-    image: "",
+    image: "/images/logo/logo XGen.png",
     centerCode: "CXG",
     centerSubtitle: "INNOVATE / CREATE",
     tagOne: "✦ Smart Technology",
