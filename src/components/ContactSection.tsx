@@ -15,10 +15,11 @@ export function ContactSection({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
   const [toastText, setToastText] = useState(
-    "Inquiry prepared for hello@cordexgen.com"
+    "Inquiry sent successfully!"
   );
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -35,18 +36,49 @@ export function ContactSection({
     toastTimerRef.current = setTimeout(() => setToastVisible(false), 4500);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Project Inquiry - ${selectedService}`);
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\nService: ${selectedService}\n\nProject details:\n${message.trim()}`
-    );
+    if (submitting) return;
 
-    setFormStatus(
-      "Inquiry prepared for hello@cordexgen.com — opening your email client..."
-    );
-    showToast("Project inquiry prepared for hello@cordexgen.com");
-    window.location.href = `mailto:hello@cordexgen.com?subject=${subject}&body=${body}`;
+    setSubmitting(true);
+    setFormStatus("Sending your inquiry...");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          service: selectedService,
+          message: message.trim(),
+        }),
+      });
+
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (!res.ok || !data.ok) {
+        const errMsg =
+          data.error || "Unable to send inquiry. Please try again.";
+        setFormStatus(errMsg);
+        showToast(errMsg);
+        return;
+      }
+
+      setName("");
+      setEmail("");
+      setMessage("");
+      setFormStatus(
+        "Thank you! Your inquiry has been sent to our team."
+      );
+      showToast("Inquiry sent successfully!");
+    } catch {
+      const errMsg = "Network error while sending inquiry. Please try again.";
+      setFormStatus(errMsg);
+      showToast(errMsg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -135,8 +167,8 @@ export function ContactSection({
                   />
                 </div>
               </div>
-              <button className="btn" type="submit">
-                Send Project Inquiry ↗
+              <button className="btn" type="submit" disabled={submitting}>
+                {submitting ? "Sending..." : "Send Project Inquiry ↗"}
               </button>
               <p id="formMessage" role="status">
                 {formStatus}
