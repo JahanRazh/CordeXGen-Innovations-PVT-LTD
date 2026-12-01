@@ -6,13 +6,6 @@ import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 
 const TOTAL_DURATION = 16; // 16s loop (4s per chapter)
 
-const CHAPTER_IMAGES = [
-  "/images/service-web.jpg",
-  "/images/service-mobile.jpg",
-  "/images/service-software.jpg",
-  "/images/service-ai.jpg",
-] as const;
-
 interface HeroSectionProps {
   hero?: SiteConfig["hero"];
 }
@@ -48,7 +41,26 @@ export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProp
 
     setChapterIdx(idx);
 
-    ctx.clearRect(0, 0, w, h);
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#070B18");
+    grad.addColorStop(1, "#101833");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(148, 170, 220, 0.08)";
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < w; gx += 40) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, h);
+      ctx.stroke();
+    }
+    for (let gy = 0; gy < h; gy += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(w, gy);
+      ctx.stroke();
+    }
 
     const aura = ctx.createRadialGradient(
       w * 0.72,
@@ -56,35 +68,100 @@ export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProp
       10,
       w * 0.72,
       h * 0.45,
-      200
+      220
     );
-    aura.addColorStop(0, ch.accent + "28");
+    aura.addColorStop(0, ch.accent + "38");
     aura.addColorStop(1, "transparent");
     ctx.fillStyle = aura;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle animated scan ring accent
-    ctx.strokeStyle = ch.accent + "45";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(w * 0.76, h * 0.45, 58 + Math.sin(t * 2.5) * 6, 0, Math.PI * 2);
-    ctx.stroke();
+    const cx = w * 0.72;
+    const cy = h * 0.46;
+
+    if (idx === 0) {
+      for (let i = 0; i < 3; i++) {
+        const offset = Math.sin(t * 2 + i) * 6;
+        ctx.fillStyle =
+          i === 1 ? "rgba(0, 229, 255, 0.14)" : "rgba(16, 23, 43, 0.9)";
+        ctx.strokeStyle =
+          i === 1 ? "#00E5FF" : "rgba(148, 170, 220, 0.25)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(
+          cx - 110 + i * 24,
+          cy - 80 + i * 22 + offset,
+          180,
+          110,
+          10
+        );
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (idx === 1) {
+      const bob = Math.sin(t * 2.5) * 6;
+      ctx.fillStyle = "#0D1428";
+      ctx.strokeStyle = "#6657FF";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cx - 55, cy - 95 + bob, 110, 190, 18);
+      ctx.fill();
+      ctx.stroke();
+      for (let b = 0; b < 4; b++) {
+        const barW = 45 + Math.sin(t * 3 + b) * 28;
+        ctx.fillStyle = b % 2 === 0 ? "#00E5FF" : "#6657FF";
+        ctx.fillRect(cx - 38, cy - 55 + b * 32 + bob, barW, 12);
+      }
+    } else if (idx === 2) {
+      for (let b = 0; b < 7; b++) {
+        const bh = 40 + Math.abs(Math.sin(t * 2.2 + b * 0.7)) * 95;
+        ctx.fillStyle = b % 2 === 0 ? "#00E5A0" : "#00E5FF";
+        ctx.beginPath();
+        ctx.roundRect(cx - 115 + b * 32, cy + 75 - bh, 20, bh, 5);
+        ctx.fill();
+      }
+    } else {
+      const nodes: [number, number][] = [
+        [cx - 75, cy - 55],
+        [cx + 75, cy - 55],
+        [cx - 95, cy + 25],
+        [cx + 95, cy + 25],
+        [cx, cy - 10],
+        [cx, cy + 75],
+      ];
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
+      ctx.lineWidth = 1.5;
+      nodes.forEach(([x1, y1], i) => {
+        nodes.slice(i + 1).forEach(([x2, y2]) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        });
+      });
+      nodes.forEach(([nx, ny], nodeIdx) => {
+        const pulse = 6 + Math.sin(t * 4 + nodeIdx) * 2.5;
+        ctx.fillStyle = nodeIdx % 2 === 0 ? "#00E5FF" : "#8C79FF";
+        ctx.beginPath();
+        ctx.arc(nx, ny, pulse, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
 
     const slideIn = Math.min(1, localT * 4);
     ctx.globalAlpha = slideIn;
     ctx.fillStyle = ch.accent;
     ctx.font = "800 11px Inter, sans-serif";
-    ctx.fillText("CORDEXGEN SHOWCASE", 28, h * 0.62);
+    ctx.fillText("CORDEXGEN SHOWCASE", 28, h * 0.34);
 
     ctx.fillStyle = "#F4F7FF";
     ctx.font = "900 22px Inter, sans-serif";
     const words = ch.headline.split(" ");
-    ctx.fillText(words.slice(0, 2).join(" "), 28, h * 0.73);
-    ctx.fillText(words.slice(2).join(" "), 28, h * 0.82);
+    ctx.fillText(words.slice(0, 2).join(" "), 28, h * 0.45);
+    ctx.fillText(words.slice(2).join(" "), 28, h * 0.54);
 
-    ctx.fillStyle = "#C8D5F0";
+    ctx.fillStyle = "#9BA9C3";
     ctx.font = "600 12px Inter, sans-serif";
-    ctx.fillText(ch.sub, 28, h * 0.91);
+    ctx.fillText(ch.sub, 28, h * 0.65);
     ctx.globalAlpha = 1;
 
     const pct = ((t % TOTAL_DURATION) / TOTAL_DURATION) * 100;
@@ -260,15 +337,6 @@ export function HeroSection({ hero = DEFAULT_SITE_CONFIG.hero }: HeroSectionProp
                 <span>{activeChapter.title}</span>
               </div>
               <div className="reel-canvas-wrap">
-                {CHAPTER_IMAGES.map((src, idx) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt={SHOWREEL_CHAPTERS[idx]?.title || "CordeXGen showcase"}
-                    className={`reel-bg-img${chapterIdx === idx ? " active" : ""}`}
-                  />
-                ))}
-                <div className="reel-scrim" />
                 <canvas
                   id="showreelCanvas"
                   ref={canvasRef}
