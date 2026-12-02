@@ -199,8 +199,17 @@ export function HeroSection({
       const dt = (now - lastTimestamp) / 1000;
       lastTimestamp = now;
       if (playingRef.current) {
-        elapsedRef.current = (elapsedRef.current + dt) % TOTAL_DURATION;
-        drawFrame(elapsedRef.current);
+        const nextElapsed = elapsedRef.current + dt;
+        if (nextElapsed >= TOTAL_DURATION) {
+          elapsedRef.current = 0;
+          playingRef.current = false;
+          setPlaying(false);
+          drawFrame(0);
+          setMode("3d");
+        } else {
+          elapsedRef.current = nextElapsed;
+          drawFrame(elapsedRef.current);
+        }
       }
       rafId = requestAnimationFrame(animate);
     };
@@ -229,10 +238,10 @@ export function HeroSection({
 
   const handleJumpToReel = () => {
     setMode("reel");
-    if (!playingRef.current) {
-      playingRef.current = true;
-      setPlaying(true);
-    }
+    elapsedRef.current = 0;
+    drawFrame(0);
+    playingRef.current = true;
+    setPlaying(true);
     stageAreaRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "center",
@@ -315,7 +324,15 @@ export function HeroSection({
               className={`stage-tab${mode === "reel" ? " active" : ""}`}
               role="tab"
               aria-selected={mode === "reel"}
-              onClick={() => setMode("reel")}
+              onClick={() => {
+                setMode("reel");
+                if (!playingRef.current) {
+                  elapsedRef.current = 0;
+                  drawFrame(0);
+                  playingRef.current = true;
+                  setPlaying(true);
+                }
+              }}
             >
               ▶ Interactive Showreel
             </button>
