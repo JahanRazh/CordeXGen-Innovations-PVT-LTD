@@ -283,7 +283,7 @@ export function HeroSection({
           </div>
           <div className="eyebrow eyebrow-cyber">{hero.eyebrow}</div>
           <h1 className="hero-title">
-            <span className="hero-line">{hero.headingLine1}</span>
+            <span className="hero-line">{hero.headingLine1}</span>{" "}
             <span className="hero-line">
               <span className="gradient-cyber">{hero.headingHighlight}</span>{" "}
               <span className="hero-line-accent">{hero.headingLine2}</span>

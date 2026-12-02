@@ -103,7 +103,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     eyebrow: "WELCOME TO CORDEXGEN INNOVATIONS",
     headingLine1: "Building The Future Of",
     headingHighlight: "Digital",
-    headingLine2: "Innovation.",
+    headingLine2: "Innovation",
     description:
       "We transform ambitious ideas into high-impact digital products. From responsive web and mobile platforms to custom enterprise software and applied AI, we engineer systems built to scale.",
     primaryCta: "Explore Portfolio ↗",
