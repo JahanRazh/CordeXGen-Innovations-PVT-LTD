@@ -4,9 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS, SERVICE_DETAILS } from "@/data/siteData";
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function Navbar() {
+interface NavbarProps {
+  brand?: SiteConfig["brand"];
+  serviceDetails?: SiteConfig["serviceDetails"];
+}
+
+export function Navbar({
+  brand = DEFAULT_SITE_CONFIG.brand,
+  serviceDetails = SERVICE_DETAILS,
+}: NavbarProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,10 +61,10 @@ export function Navbar() {
   return (
     <header>
       <nav className="container">
-        <Link href="/#home" className="nav-full-logo-wrap" aria-label="CordeXGen Innovations Home">
+        <Link href="/#home" className="nav-full-logo-wrap" aria-label={`${brand.companyName} Home`}>
           <img
-            src="/images/logo/CordeXGen Full Logo .png"
-            alt="CordeXGen Innovations (PVT) LTD"
+            src={brand.navbarLogo || "/images/logo/CordeXGen Full Logo .png"}
+            alt={brand.companyName}
             className="nav-full-logo"
           />
         </Link>
@@ -93,7 +102,7 @@ export function Navbar() {
                     <div className="nav-dropdown-header">
                       SOLUTIONS FOR A DIGITAL WORLD
                     </div>
-                    {SERVICE_DETAILS.map((svc) => (
+                    {serviceDetails.map((svc) => (
                       <Link
                         key={svc.slug}
                         href={`/services/${svc.slug}`}

@@ -59,7 +59,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <>
-      <Navbar />
+      <Navbar brand={config.brand} serviceDetails={config.serviceDetails} />
       <main className="subpage-main">
         {/* HERO */}
         <section className="subpage-hero">

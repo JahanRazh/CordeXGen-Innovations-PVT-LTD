@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { getSiteConfig } from "@/lib/siteConfigServer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -8,10 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const config = await getSiteConfig();
+
   return (
     <>
-      <Navbar />
+      <Navbar brand={config.brand} serviceDetails={config.serviceDetails} />
       <main className="subpage-main">
         <section className="subpage-hero">
           <div className="container">
@@ -20,7 +25,7 @@ export default function TermsPage() {
               Terms of <span className="gradient">Service.</span>
             </h1>
             <p className="section-desc subpage-lead">
-              Last updated: December 2026 · CordeXGen Innovations (PVT) LTD
+              Last updated: {config.legal.lastUpdated} · {config.brand.companyName}
             </p>
           </div>
         </section>
@@ -28,17 +33,12 @@ export default function TermsPage() {
         <section className="section">
           <div className="container legal-content">
             <h2>1. Acceptance of Terms</h2>
-            <p>
-              By accessing this website, you agree to comply with these Terms of
-              Service and all applicable laws. All project engagements with
-              CordeXGen Innovations (PVT) LTD are governed by separate written
-              statements of work and master service agreements.
-            </p>
+            <p>{config.legal.termsSummary}</p>
 
             <h2>2. Intellectual Property</h2>
             <p>
               All brand marks, visual assets, copy, and code presented on this
-              website are the property of CordeXGen Innovations (PVT) LTD unless
+              website are the property of {config.brand.companyName} unless
               otherwise stated. Client deliverables and IP ownership are defined
               explicitly in each signed project contract.
             </p>
@@ -53,15 +53,18 @@ export default function TermsPage() {
             <h2>4. Contact</h2>
             <p>
               For legal or contractual inquiries, reach out to{" "}
-              <a href="mailto:hello@cordexgen.com" className="legal-link">
-                hello@cordexgen.com
+              <a
+                href={`mailto:${config.brand.contactEmail}`}
+                className="legal-link"
+              >
+                {config.brand.contactEmail}
               </a>
               .
             </p>
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer brand={config.brand} />
     </>
   );
 }

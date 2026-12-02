@@ -22,10 +22,14 @@ export function LandingPage({ config = DEFAULT_SITE_CONFIG }: LandingPageProps) 
   return (
     <>
       <ScrollReveal />
-      <Navbar />
+      <Navbar brand={config.brand} serviceDetails={config.serviceDetails} />
 
       <main>
-        <HeroSection hero={config.hero} emblem={config.emblem} />
+        <HeroSection
+          hero={config.hero}
+          emblem={config.emblem}
+          showreelChapters={config.showreelChapters}
+        />
 
         {/* TRUST BAR */}
         <div className="trust">
@@ -87,6 +91,7 @@ export function LandingPage({ config = DEFAULT_SITE_CONFIG }: LandingPageProps) 
             <div className="grid-4">
               {config.services.map((svc, idx) => {
                 const detailSlug =
+                  config.serviceDetails[idx]?.slug ||
                   SERVICE_DETAILS[idx]?.slug ||
                   svc.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
                 return (

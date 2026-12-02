@@ -9,13 +9,15 @@ const TOTAL_DURATION = 16; // 16s loop (4s per chapter)
 interface HeroSectionProps {
   hero?: SiteConfig["hero"];
   emblem?: SiteConfig["emblem"];
+  showreelChapters?: SiteConfig["showreelChapters"];
 }
 
 export function HeroSection({
   hero = DEFAULT_SITE_CONFIG.hero,
   emblem = DEFAULT_SITE_CONFIG.emblem,
+  showreelChapters = SHOWREEL_CHAPTERS,
 }: HeroSectionProps) {
-  const [mode, setMode] = useState<"reel" | "3d">("reel");
+  const [mode, setMode] = useState<"reel" | "3d">(hero.defaultMode || "reel");
   const [playing, setPlaying] = useState(true);
   const [chapterIdx, setChapterIdx] = useState(0);
   const [progressPct, setProgressPct] = useState(0);
@@ -39,9 +41,12 @@ export function HeroSection({
 
     const w = canvas.width;
     const h = canvas.height;
-    const idx = Math.min(3, Math.floor((t % TOTAL_DURATION) / 4));
+    const idx = Math.min(
+      showreelChapters.length - 1,
+      Math.floor((t % TOTAL_DURATION) / 4)
+    );
     const localT = (t % 4) / 4;
-    const ch = SHOWREEL_CHAPTERS[idx];
+    const ch = showreelChapters[idx] ?? SHOWREEL_CHAPTERS[0];
 
     setChapterIdx(idx);
 
@@ -172,7 +177,7 @@ export function HeroSection({
     setProgressPct(pct);
     const sec = Math.floor(t % TOTAL_DURATION);
     setTimeLabel(`00:${String(sec).padStart(2, "0")}`);
-  }, []);
+  }, [showreelChapters]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -267,7 +272,7 @@ export function HeroSection({
     }
   };
 
-  const activeChapter = SHOWREEL_CHAPTERS[chapterIdx];
+  const activeChapter = showreelChapters[chapterIdx] ?? showreelChapters[0];
 
   return (
     <section className="hero" id="home">
@@ -277,11 +282,12 @@ export function HeroSection({
             <span className="dot" /> {hero.statusBadge}
           </div>
           <div className="eyebrow eyebrow-cyber">{hero.eyebrow}</div>
-          <h1>
-            {hero.headingLine1}
-            <br />
-            <span className="gradient-cyber">{hero.headingHighlight}</span>{" "}
-            <span className="hero-line-accent">{hero.headingLine2}</span>
+          <h1 className="hero-title">
+            <span className="hero-line">{hero.headingLine1}</span>
+            <span className="hero-line">
+              <span className="gradient-cyber">{hero.headingHighlight}</span>{" "}
+              <span className="hero-line-accent">{hero.headingLine2}</span>
+            </span>
           </h1>
           <p className="hero-desc">{hero.description}</p>
           <div className="hero-actions">
@@ -377,7 +383,7 @@ export function HeroSection({
                   <span className="reel-time">{timeLabel}</span>
                 </div>
                 <div className="reel-chapters">
-                  {SHOWREEL_CHAPTERS.map((ch) => (
+                  {showreelChapters.map((ch) => (
                     <button
                       key={ch.id}
                       type="button"

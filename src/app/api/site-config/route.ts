@@ -12,7 +12,10 @@ function revalidateAllPublicPages() {
   revalidatePath("/");
   revalidatePath("/about");
   revalidatePath("/services");
+  revalidatePath("/services/[slug]", "page");
   revalidatePath("/careers");
+  revalidatePath("/privacy");
+  revalidatePath("/terms");
 }
 
 export async function GET() {

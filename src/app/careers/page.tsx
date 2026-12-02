@@ -18,7 +18,7 @@ export default async function CareersPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar brand={config.brand} serviceDetails={config.serviceDetails} />
       <main className="subpage-main">
         <section className="subpage-hero">
           <div className="container subpage-hero-grid">
@@ -47,7 +47,7 @@ export default async function CareersPage() {
 
             <div className="subpage-hero-media">
               <img
-                src="/images/careers-team.jpg"
+                src={config.careers.heroImage || "/images/careers-team.jpg"}
                 alt="CordeXGen Innovations engineering and design workspace"
               />
             </div>

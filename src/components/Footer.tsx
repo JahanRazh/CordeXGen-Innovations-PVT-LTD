@@ -15,7 +15,7 @@ export function Footer({ brand = DEFAULT_SITE_CONFIG.brand }: FooterProps) {
           <div>
             <Link href="/#home" className="footer-logo-wrap">
               <img
-                src="/images/logo/CordeXGen Full Logo .png"
+                src={brand.footerLogo || "/images/logo/CordeXGen Full Logo .png"}
                 alt={brand.companyName}
                 className="footer-full-logo"
               />

@@ -18,7 +18,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar brand={config.brand} serviceDetails={config.serviceDetails} />
       <main className="subpage-main">
         <section className="subpage-hero">
           <div className="container">

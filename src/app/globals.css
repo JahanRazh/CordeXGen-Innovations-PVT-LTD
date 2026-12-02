@@ -3317,3 +3317,26 @@ html[data-theme="light"] .hero-card-shell--transparent .float-tag {
     height: 150px;
   }
 }
+
+.admin-full-logo {
+  height: 42px;
+  max-width: 170px;
+}
+
+/* HERO 2-LINE HEADING */
+.hero-title {
+  font-size: clamp(28px, 3.6vw, 52px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -2px !important;
+}
+
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .hero-line {
+    white-space: normal;
+  }
+}

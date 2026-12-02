@@ -11,6 +11,8 @@ function mergeWithDefaults(partial: Partial<SiteConfig> | undefined): SiteConfig
     brand: { ...DEFAULT_SITE_CONFIG.brand, ...partial.brand },
     hero: { ...DEFAULT_SITE_CONFIG.hero, ...partial.hero },
     emblem: { ...DEFAULT_SITE_CONFIG.emblem, ...partial.emblem },
+    showreelChapters:
+      partial.showreelChapters ?? DEFAULT_SITE_CONFIG.showreelChapters,
     trustItems: partial.trustItems ?? DEFAULT_SITE_CONFIG.trustItems,
     about: { ...DEFAULT_SITE_CONFIG.about, ...partial.about },
     companyValues: partial.companyValues ?? DEFAULT_SITE_CONFIG.companyValues,
@@ -22,10 +24,13 @@ function mergeWithDefaults(partial: Partial<SiteConfig> | undefined): SiteConfig
     techStack: partial.techStack ?? DEFAULT_SITE_CONFIG.techStack,
     processSteps: partial.processSteps ?? DEFAULT_SITE_CONFIG.processSteps,
     careers: {
+      heroImage:
+        partial.careers?.heroImage ?? DEFAULT_SITE_CONFIG.careers.heroImage,
       perks: partial.careers?.perks ?? DEFAULT_SITE_CONFIG.careers.perks,
       openRoles:
         partial.careers?.openRoles ?? DEFAULT_SITE_CONFIG.careers.openRoles,
     },
+    legal: { ...DEFAULT_SITE_CONFIG.legal, ...partial.legal },
   };
 }
 

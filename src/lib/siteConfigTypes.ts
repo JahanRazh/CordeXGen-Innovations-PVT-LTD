@@ -9,6 +9,7 @@ import {
   PROJECTS,
   SERVICE_DETAILS,
   SERVICES,
+  SHOWREEL_CHAPTERS,
   TECH_STACK,
   TRUST_ITEMS,
   type CompanyValue,
@@ -19,18 +20,22 @@ import {
   type ProjectItem,
   type ServiceDetail,
   type ServiceItem,
+  type ShowreelChapter,
 } from "@/data/siteData";
 
 export interface SiteConfig {
   brand: {
     logoPrimary: string;
     logoAccent: string;
+    navbarLogo: string;
+    footerLogo: string;
     tagline: string;
     companyName: string;
     contactEmail: string;
     availability: string;
   };
   hero: {
+    defaultMode: "reel" | "3d";
     statusBadge: string;
     eyebrow: string;
     headingLine1: string;
@@ -48,6 +53,7 @@ export interface SiteConfig {
     tagOne: string;
     tagTwo: string;
   };
+  showreelChapters: ShowreelChapter[];
   trustItems: string[];
   about: {
     eyebrow: string;
@@ -69,8 +75,14 @@ export interface SiteConfig {
   techStack: string[];
   processSteps: ProcessStep[];
   careers: {
+    heroImage: string;
     perks: string[];
     openRoles: OpenRole[];
+  };
+  legal: {
+    lastUpdated: string;
+    privacySummary: string;
+    termsSummary: string;
   };
 }
 
@@ -78,13 +90,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   brand: {
     logoPrimary: "Corde",
     logoAccent: "XGen.",
+    navbarLogo: "/images/logo/CordeXGen Full Logo .png",
+    footerLogo: "/images/logo/CordeXGen Full Logo .png",
     tagline: "Connecting Ideas. Creating Digital Futures.",
     companyName: "CordeXGen Innovations (PVT) LTD",
     contactEmail: "hello@cordexgen.com",
     availability: "Project inquiries welcome",
   },
   hero: {
-    statusBadge: "DIGITAL INNOVATION & ENGINEERING STUDIO",
+    defaultMode: "reel",
+    statusBadge: "DIGITAL INNOVATION & ENGINEERING",
     eyebrow: "WELCOME TO CORDEXGEN INNOVATIONS",
     headingLine1: "Building The Future Of",
     headingHighlight: "Digital",
@@ -102,6 +117,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     tagOne: "✦ Smart Technology",
     tagTwo: "⌘ Digital Solutions",
   },
+  showreelChapters: SHOWREEL_CHAPTERS.map((c) => ({ ...c })),
   trustItems: [...TRUST_ITEMS],
   about: {
     eyebrow: "ABOUT CORDEXGEN",
@@ -119,6 +135,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   services: SERVICES.map((s) => ({ ...s })),
   serviceDetails: SERVICE_DETAILS.map((s) => ({
     ...s,
+    techUsed: [...s.techUsed],
+    outcomes: [...s.outcomes],
     deliverables: [...s.deliverables],
   })),
   projects: PROJECTS.map((p) => ({ ...p, stack: [...p.stack] })),
@@ -127,7 +145,15 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   techStack: [...TECH_STACK],
   processSteps: PROCESS_STEPS.map((p) => ({ ...p })),
   careers: {
+    heroImage: "/images/careers-team.jpg",
     perks: [...CAREER_PERKS],
     openRoles: OPEN_ROLES.map((r) => ({ ...r })),
+  },
+  legal: {
+    lastUpdated: "December 2026",
+    privacySummary:
+      "When you submit a project inquiry through our website, we collect the name, email address, selected service, and project details you voluntarily provide. We use your contact details solely to respond to your inquiry and never sell or rent your personal information to third parties.",
+    termsSummary:
+      "By accessing this website, you agree to comply with these Terms of Service and all applicable laws. All project engagements with CordeXGen Innovations (PVT) LTD are governed by separate written statements of work and master service agreements.",
   },
 };

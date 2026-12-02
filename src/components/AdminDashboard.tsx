@@ -282,15 +282,15 @@ export function AdminDashboard({
       <div className="admin-auth-wrap">
         <div className="admin-auth-card">
           <div className="admin-auth-top">
-            <Link href="/" className="logo brand-lockup">
+            <Link href="/" className="nav-full-logo-wrap">
               <img
-                src="/images/logo/logo XGen.png"
-                alt="CordeXGen logo"
-                className="brand-mark-img"
+                src={
+                  config.brand.navbarLogo ||
+                  "/images/logo/CordeXGen Full Logo .png"
+                }
+                alt={config.brand.companyName}
+                className="nav-full-logo admin-full-logo"
               />
-              <span>
-                Corde<span className="brand-accent">XGen.</span>
-              </span>
             </Link>
             <ThemeToggle />
           </div>
@@ -334,15 +334,15 @@ export function AdminDashboard({
       {/* LEFT SIDEBAR */}
       <aside className="admin-sidebar">
         <div className="admin-sidebar-brand">
-          <Link href="/" className="logo brand-lockup">
+          <Link href="/" className="nav-full-logo-wrap">
             <img
-              src="/images/logo/logo XGen.png"
-              alt="CordeXGen logo"
-              className="brand-mark-img"
+              src={
+                config.brand.navbarLogo ||
+                "/images/logo/CordeXGen Full Logo .png"
+              }
+              alt={config.brand.companyName}
+              className="nav-full-logo admin-full-logo"
             />
-            <span>
-              Corde<span className="brand-accent">XGen.</span>
-            </span>
           </Link>
           <span className="admin-badge">CMS</span>
         </div>
@@ -594,6 +594,96 @@ export function AdminDashboard({
                       }
                     />
                   </div>
+                  <div className="field full">
+                    <label>Navbar Logo Image (or Upload to Cloudinary)</label>
+                    <div className="admin-upload-row">
+                      {config.brand.navbarLogo && (
+                        <img
+                          src={config.brand.navbarLogo}
+                          alt="Navbar logo preview"
+                          className="admin-thumb"
+                        />
+                      )}
+                      <input
+                        value={config.brand.navbarLogo}
+                        onChange={(e) =>
+                          setConfig({
+                            ...config,
+                            brand: {
+                              ...config.brand,
+                              navbarLogo: e.target.value,
+                            },
+                          })
+                        }
+                      />
+                      <label className="outline-btn admin-upload-btn">
+                        {uploadingKey === "navbarLogo"
+                          ? "Uploading..."
+                          : "Upload Logo"}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              uploadImage("navbarLogo", file, (url) =>
+                                setConfig((prev) => ({
+                                  ...prev,
+                                  brand: { ...prev.brand, navbarLogo: url },
+                                }))
+                              );
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div className="field full">
+                    <label>Footer Logo Image (or Upload to Cloudinary)</label>
+                    <div className="admin-upload-row">
+                      {config.brand.footerLogo && (
+                        <img
+                          src={config.brand.footerLogo}
+                          alt="Footer logo preview"
+                          className="admin-thumb"
+                        />
+                      )}
+                      <input
+                        value={config.brand.footerLogo}
+                        onChange={(e) =>
+                          setConfig({
+                            ...config,
+                            brand: {
+                              ...config.brand,
+                              footerLogo: e.target.value,
+                            },
+                          })
+                        }
+                      />
+                      <label className="outline-btn admin-upload-btn">
+                        {uploadingKey === "footerLogo"
+                          ? "Uploading..."
+                          : "Upload Logo"}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          hidden
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              uploadImage("footerLogo", file, (url) =>
+                                setConfig((prev) => ({
+                                  ...prev,
+                                  brand: { ...prev.brand, footerLogo: url },
+                                }))
+                              );
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
                 </div>
               </section>
 
@@ -684,6 +774,39 @@ export function AdminDashboard({
                       }
                     />
                   </div>
+                  <div className="field">
+                    <label>Secondary Button Label</label>
+                    <input
+                      value={config.hero.secondaryCta}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          hero: {
+                            ...config.hero,
+                            secondaryCta: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Default Hero Stage Mode</label>
+                    <select
+                      value={config.hero.defaultMode || "reel"}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          hero: {
+                            ...config.hero,
+                            defaultMode: e.target.value as "reel" | "3d",
+                          },
+                        })
+                      }
+                    >
+                      <option value="reel">▶ Interactive Showreel</option>
+                      <option value="3d">✦ 3D Core Emblem</option>
+                    </select>
+                  </div>
                   <div className="field full">
                     <label>Hero Description</label>
                     <textarea
@@ -699,6 +822,76 @@ export function AdminDashboard({
                       }
                     />
                   </div>
+                </div>
+              </section>
+
+              <section className="admin-card">
+                <h2>▶ Interactive Showreel Chapters</h2>
+                <div className="admin-list">
+                  {config.showreelChapters.map((ch, idx) => (
+                    <div key={ch.id} className="admin-subcard">
+                      <div className="form-grid">
+                        <div className="field">
+                          <label>Button Label</label>
+                          <input
+                            value={ch.buttonLabel}
+                            onChange={(e) => {
+                              const next = [...config.showreelChapters];
+                              next[idx] = {
+                                ...ch,
+                                buttonLabel: e.target.value,
+                              };
+                              setConfig({ ...config, showreelChapters: next });
+                            }}
+                          />
+                        </div>
+                        <div className="field">
+                          <label>Topbar Title</label>
+                          <input
+                            value={ch.title}
+                            onChange={(e) => {
+                              const next = [...config.showreelChapters];
+                              next[idx] = { ...ch, title: e.target.value };
+                              setConfig({ ...config, showreelChapters: next });
+                            }}
+                          />
+                        </div>
+                        <div className="field">
+                          <label>Canvas Headline</label>
+                          <input
+                            value={ch.headline}
+                            onChange={(e) => {
+                              const next = [...config.showreelChapters];
+                              next[idx] = { ...ch, headline: e.target.value };
+                              setConfig({ ...config, showreelChapters: next });
+                            }}
+                          />
+                        </div>
+                        <div className="field">
+                          <label>Accent Color (Hex)</label>
+                          <input
+                            value={ch.accent}
+                            onChange={(e) => {
+                              const next = [...config.showreelChapters];
+                              next[idx] = { ...ch, accent: e.target.value };
+                              setConfig({ ...config, showreelChapters: next });
+                            }}
+                          />
+                        </div>
+                        <div className="field full">
+                          <label>Canvas Subtitle</label>
+                          <input
+                            value={ch.sub}
+                            onChange={(e) => {
+                              const next = [...config.showreelChapters];
+                              next[idx] = { ...ch, sub: e.target.value };
+                              setConfig({ ...config, showreelChapters: next });
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -1010,6 +1203,53 @@ export function AdminDashboard({
             </section>
           )}
 
+          {activeTab === "about" && (
+            <section className="admin-card" style={{ marginTop: "24px" }}>
+              <h2>Company Principles (/about Page)</h2>
+              <div className="admin-list">
+                {config.companyValues.map((val, idx) => (
+                  <div key={val.number} className="admin-subcard">
+                    <div className="form-grid">
+                      <div className="field">
+                        <label>Number</label>
+                        <input
+                          value={val.number}
+                          onChange={(e) => {
+                            const next = [...config.companyValues];
+                            next[idx] = { ...val, number: e.target.value };
+                            setConfig({ ...config, companyValues: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Title</label>
+                        <input
+                          value={val.title}
+                          onChange={(e) => {
+                            const next = [...config.companyValues];
+                            next[idx] = { ...val, title: e.target.value };
+                            setConfig({ ...config, companyValues: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field full">
+                        <label>Description</label>
+                        <input
+                          value={val.description}
+                          onChange={(e) => {
+                            const next = [...config.companyValues];
+                            next[idx] = { ...val, description: e.target.value };
+                            setConfig({ ...config, companyValues: next });
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* SERVICES */}
           {activeTab === "services" && (
             <section className="admin-card">
@@ -1086,6 +1326,132 @@ export function AdminDashboard({
                     >
                       Remove Service
                     </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {activeTab === "services" && (
+            <section className="admin-card" style={{ marginTop: "24px" }}>
+              <h2>Service Detail Pages (/services &amp; /services/[slug])</h2>
+              <div className="admin-list">
+                {config.serviceDetails.map((detail, idx) => (
+                  <div key={detail.slug} className="admin-subcard">
+                    <div className="form-grid">
+                      <div className="field">
+                        <label>Title</label>
+                        <input
+                          value={detail.title}
+                          onChange={(e) => {
+                            const next = [...config.serviceDetails];
+                            next[idx] = { ...detail, title: e.target.value };
+                            setConfig({ ...config, serviceDetails: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Tagline</label>
+                        <input
+                          value={detail.tagline}
+                          onChange={(e) => {
+                            const next = [...config.serviceDetails];
+                            next[idx] = { ...detail, tagline: e.target.value };
+                            setConfig({ ...config, serviceDetails: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field full">
+                        <label>3D Illustration Image (or Upload to Cloudinary)</label>
+                        <div className="admin-upload-row">
+                          {detail.image && (
+                            <img
+                              src={detail.image}
+                              alt={detail.title}
+                              className="admin-thumb"
+                            />
+                          )}
+                          <input
+                            value={detail.image}
+                            onChange={(e) => {
+                              const next = [...config.serviceDetails];
+                              next[idx] = { ...detail, image: e.target.value };
+                              setConfig({ ...config, serviceDetails: next });
+                            }}
+                          />
+                          <label className="outline-btn admin-upload-btn">
+                            {uploadingKey === `svc-${detail.slug}`
+                              ? "Uploading..."
+                              : "Upload Image"}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              hidden
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  uploadImage(`svc-${detail.slug}`, file, (url) =>
+                                    setConfig((prev) => {
+                                      const next = [...prev.serviceDetails];
+                                      next[idx] = { ...next[idx], image: url };
+                                      return { ...prev, serviceDetails: next };
+                                    })
+                                  );
+                                }
+                              }}
+                            />
+                          </label>
+                        </div>
+                      </div>
+                      <div className="field full">
+                        <label>Full Description</label>
+                        <textarea
+                          value={detail.description}
+                          onChange={(e) => {
+                            const next = [...config.serviceDetails];
+                            next[idx] = {
+                              ...detail,
+                              description: e.target.value,
+                            };
+                            setConfig({ ...config, serviceDetails: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Deliverables (one per line)</label>
+                        <textarea
+                          value={detail.deliverables.join("\n")}
+                          onChange={(e) => {
+                            const next = [...config.serviceDetails];
+                            next[idx] = {
+                              ...detail,
+                              deliverables: e.target.value
+                                .split("\n")
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            };
+                            setConfig({ ...config, serviceDetails: next });
+                          }}
+                        />
+                      </div>
+                      <div className="field">
+                        <label>Expected Outcomes (one per line)</label>
+                        <textarea
+                          value={(detail.outcomes ?? []).join("\n")}
+                          onChange={(e) => {
+                            const next = [...config.serviceDetails];
+                            next[idx] = {
+                              ...detail,
+                              outcomes: e.target.value
+                                .split("\n")
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            };
+                            setConfig({ ...config, serviceDetails: next });
+                          }}
+                        />
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1525,6 +1891,49 @@ export function AdminDashboard({
                   ))}
                 </div>
               </section>
+
+              <section className="admin-card">
+                <h2>Legal Pages (/privacy &amp; /terms)</h2>
+                <div className="field">
+                  <label>Last Updated Label</label>
+                  <input
+                    value={config.legal.lastUpdated}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        legal: { ...config.legal, lastUpdated: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label>Privacy Policy Summary</label>
+                  <textarea
+                    value={config.legal.privacySummary}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        legal: {
+                          ...config.legal,
+                          privacySummary: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label>Terms of Service Summary</label>
+                  <textarea
+                    value={config.legal.termsSummary}
+                    onChange={(e) =>
+                      setConfig({
+                        ...config,
+                        legal: { ...config.legal, termsSummary: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+              </section>
             </div>
           )}
 
@@ -1532,7 +1941,52 @@ export function AdminDashboard({
           {activeTab === "careers" && (
             <div className="admin-panel-grid">
               <section className="admin-card">
-                <h2>Team Perks</h2>
+                <h2>Careers Hero &amp; Perks</h2>
+                <div className="field">
+                  <label>Careers Hero Illustration (or Upload to Cloudinary)</label>
+                  <div className="admin-upload-row">
+                    {config.careers.heroImage && (
+                      <img
+                        src={config.careers.heroImage}
+                        alt="Careers illustration preview"
+                        className="admin-thumb"
+                      />
+                    )}
+                    <input
+                      value={config.careers.heroImage}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          careers: {
+                            ...config.careers,
+                            heroImage: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                    <label className="outline-btn admin-upload-btn">
+                      {uploadingKey === "careersHero"
+                        ? "Uploading..."
+                        : "Upload Image"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            uploadImage("careersHero", file, (url) =>
+                              setConfig((prev) => ({
+                                ...prev,
+                                careers: { ...prev.careers, heroImage: url },
+                              }))
+                            );
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
                 <div className="field">
                   <label>Perks (one per line)</label>
                   <textarea
