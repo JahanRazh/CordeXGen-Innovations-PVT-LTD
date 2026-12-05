@@ -7,6 +7,7 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "CordeXGen Innovations",
   title: {
     default: "CordeXGen Innovations (PVT) LTD | Digital Technology Agency",
     template: "%s | CordeXGen Innovations (PVT) LTD",
@@ -75,16 +76,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "CordeXGen Innovations (PVT) LTD",
-    url: siteUrl,
-    logo: `${siteUrl}/images/about-studio.jpg`,
-    email: "hello@cordexgen.com",
-    description:
-      "Digital innovation and software engineering studio specializing in web platforms, mobile applications, custom software, and applied AI.",
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "CordeXGen Innovations",
+      alternateName: ["CordeXGen", "CordeXGen Innovations (PVT) LTD"],
+      url: `${siteUrl}/`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "CordeXGen Innovations (PVT) LTD",
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo/CordeXGen%20Full%20Logo%20.png`,
+      email: "hello@cordexgen.com",
+      description:
+        "Digital innovation and software engineering studio specializing in web platforms, mobile applications, custom software, and applied AI.",
+    },
+  ];
 
   return (
     <html lang="en">
