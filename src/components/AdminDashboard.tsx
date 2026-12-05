@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { InquiryRecord } from "@/app/api/admin/inquiries/route";
 import type { SiteConfig } from "@/lib/siteConfigTypes";
-import { ThemeToggle } from "./ThemeToggle";
 
 interface AdminDashboardProps {
   initialAuthenticated: boolean;
@@ -292,7 +291,6 @@ export function AdminDashboard({
                 className="nav-full-logo admin-full-logo"
               />
             </Link>
-            <ThemeToggle />
           </div>
           <div className="eyebrow" style={{ marginTop: "18px" }}>
             ADMIN CONSOLE
@@ -400,7 +398,6 @@ export function AdminDashboard({
             {isDirty && (
               <span className="admin-dirty-pill">● Unsaved changes</span>
             )}
-            <ThemeToggle />
             <button
               type="button"
               className="outline-btn"

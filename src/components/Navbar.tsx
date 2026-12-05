@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS, SERVICE_DETAILS } from "@/data/siteData";
 import { DEFAULT_SITE_CONFIG, type SiteConfig } from "@/lib/siteConfigTypes";
-import { ThemeToggle } from "./ThemeToggle";
 
 interface NavbarProps {
   brand?: SiteConfig["brand"];
@@ -167,7 +166,6 @@ export function Navbar({
           </Link>
         </div>
         <div className="nav-actions">
-          <ThemeToggle />
           <Link className="btn" href={isHome ? "#contact" : "/#contact"}>
             Let&apos;s Talk ↗
           </Link>

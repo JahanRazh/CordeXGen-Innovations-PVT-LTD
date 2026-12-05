@@ -1511,33 +1511,6 @@ footer {
   gap: 10px;
 }
 
-.bulb-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(16, 23, 43, .72);
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: .25s;
-  flex-shrink: 0;
-}
-
-.bulb-toggle:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-  transform: translateY(-2px);
-}
-
-.bulb-toggle.on {
-  background: rgba(255, 196, 0, .14);
-  border-color: #F59E0B;
-  color: #D97706;
-  box-shadow: 0 0 18px rgba(245, 158, 11, .28);
-}
-
 html[data-theme="light"] {
   --bg: #F6F8FC;
   --surface: #FFFFFF;
